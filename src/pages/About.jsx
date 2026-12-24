@@ -34,7 +34,7 @@ export default function About() {
     <>
       <section className="ab-top" id="a-goal">
         <div className="wrap">
-          <p className="eyebrow">회사 소개</p>
+          <p className="eyebrow">목표</p>
           <div className="ab-hero">
             <h1 tabIndex={-1}>그 <span className="hl">사이</span>를<br />잇습니다</h1>
             <div>
@@ -47,6 +47,7 @@ export default function About() {
 
       <section className="tight" id="a-pairs">
         <div className="wrap">
+          <p className="eyebrow">사업 영역</p>
           <h2>지금 잇고 있는 <span className="hl">사이</span></h2>
           <ul className="pairs">
             {S.order.map((k) => {
@@ -89,7 +90,7 @@ export default function About() {
 
       <section id="a-history">
         <div className="wrap">
-          <p className="eyebrow">지금까지 온 곳</p>
+          <p className="eyebrow">연혁</p>
           <h2><span className="hl">현장</span>에서 확인하며 왔습니다</h2>
           <Facts className="facts facts-l" />
           <div className="two ab-h">
