@@ -1,10 +1,11 @@
-/* 회사 소개 ( /about ): 목표 → 출발점 → 현장에서 들은 것 → 지금까지 온 곳 → 나아가는 길 → 일하는 기준 → 기술 → 회사 정보.
+/* 회사 소개 ( /about ): 이름과 목적 → 지금 잇고 있는 사이 → 일하는 방식 → 지금까지 온 곳 → 나아가는 길 → 일하는 기준 → 기술 → 회사 정보.
    구역마다 id가 있어 /about#path 처럼 바로 갈 수 있습니다(이름표는 lib/paths.js). */
 import { Link } from 'react-router-dom';
 import { SITE as S } from '../content.js';
 import { asset } from '../lib/paths.js';
 import { TextLink } from '../components/Go.jsx';
 import { Chevron } from '../components/Icons.jsx';
+import State from '../components/State.jsx';
 import RouteMap from '../components/RouteMap.jsx';
 import Facts from '../components/Facts.jsx';
 import Cta from '../components/Cta.jsx';
@@ -34,45 +35,51 @@ export default function About() {
       <section className="ab-top" id="a-goal">
         <div className="wrap">
           <p className="eyebrow">회사 소개</p>
-          <h1 tabIndex={-1}>공인중개사와 손님이<br />서로 편해지는 방법을 만듭니다</h1>
-          <p className="ab-lead">사이로는 중개 현장에서 불편한 점을 듣고, 그것을 기술로 직접 만드는 회사입니다. 공간과 사람, 그 사이를 잇는 일을 중개사무소에서 시작했습니다.</p>
+          <h1 tabIndex={-1}>그 사이를 잇습니다</h1>
+          <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 서로 필요한데 아직 잘 이어지지 않은 둘을 찾고, 그 사이의 불편을 기술로 줄입니다.</p>
+          <p className="ab-lead">잇는 것으로 끝내지 않습니다. 이어진 양쪽이 모두 전보다 편해져야 합니다.</p>
         </div>
       </section>
 
-      <section className="tight" id="a-story">
-        <div className="wrap ab-g">
-          <figure className="ab-ph">
-            <span className="pic"><img src="/news/office.jpg" alt="중개사무소 책상에서 노트북으로 사이로를 보는 모습" width="1120" height="630" /></span>
-            <figcaption>2026년 9월 중개사무소 방문 당시</figcaption>
-          </figure>
-          <div className="lead">
-            <p className="eyebrow">출발점</p>
-            <h2>취소 전화 한 통에서 시작했습니다</h2>
-            <p>2026년 여름, 저희는 가까운 공인중개사 한 분이 일하는 모습을 지켜봤습니다. 손님의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 매물과 손님, 계약 일정은 엑셀과 달력에 손으로 적고 계셨습니다.</p>
-            <p>집을 보여 주는 일보다 약속을 맞추는 일이 더 길었습니다. 그 시간을 줄이는 일이 사이로의 첫걸음이었습니다.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="tint" id="a-heard">
+      <section className="tight" id="a-pairs">
         <div className="wrap">
-          <div className="heard-t">
-            <div>
-              <p className="eyebrow">현장에서 들은 것</p>
-              <h2>찾아간 사무소마다<br />같은 이야기가 나왔습니다</h2>
-              <p className="lead-p">만든 것을 들고 가서 함께 써 보고, 막히는 곳을 그 자리에서 듣습니다.</p>
-            </div>
+          <h2>지금 잇고 있는 사이</h2>
+          <ul className="pairs">
+            {S.order.map((k) => {
+              const o = S.services[k];
+              return (
+                <li key={k}>
+                  <Link className="pair" to={'/services/' + k}>
+                    <b>{o.pair}</b>
+                    <span className="pair-n">{o.name}<State s={o} /></span>
+                    <p>{o.pairLine || o.line}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="pairs-n">만드는 서비스는 달라도 시작과 목적은 같습니다.</p>
+        </div>
+      </section>
+
+      <section className="tint" id="a-way">
+        <div className="wrap">
+          <div className="ab-g way-g">
             <figure className="ab-ph">
-              <span className="pic"><img src="/img/field-test.jpg" alt="책상 위 노트북과 휴대전화에 사이로 화면이 떠 있는 모습" width="1179" height="943" loading="lazy" /></span>
-              <figcaption>2026년 9월 27일 노트북과 휴대전화로 사이로를 확인하는 모습</figcaption>
+              <span className="pic"><img src="/news/office.jpg" alt="중개사무소 책상에서 노트북으로 사이로를 보는 모습" width="1120" height="630" loading="lazy" /></span>
+              <figcaption>2026년 9월 중개사무소 방문 당시</figcaption>
             </figure>
+            <div className="lead">
+              <p className="eyebrow">일하는 방식</p>
+              <h2>사이는 현장에서 찾습니다</h2>
+              <p>시작은 2026년 여름, 가까운 공인중개사 한 분의 취소 전화였습니다. 손님의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 그 사이를 잇는 일이 첫 서비스 사이로가 되었습니다.</p>
+            </div>
           </div>
           <div className="do3">
-            {S.heard.map((h, i) => (
+            {S.ways.map((h, i) => (
               <article className="card do" key={h[0]}><span className="num">0{i + 1}</span><h3>{h[0]}</h3><p>{h[1]}</p></article>
             ))}
           </div>
-          <p className="heard-n">들은 이야기는 다음에 고칠 일의 순서가 됩니다. <TextLink a={['사이로 자세히 보기', '#/services/sairo']} /></p>
         </div>
       </section>
 
@@ -94,8 +101,8 @@ export default function About() {
       <section className="sub" id="a-path">
         <div className="wrap">
           <p className="eyebrow">나아가는 길</p>
-          <h2>공인중개에서 건설까지,<br />두 갈래로 넓혀 갑니다</h2>
-          <p className="lead-p">사이로와 내집마련은 한 흐름으로 이어지고, 중개사수는 같은 공인중개 안에서 갈라집니다. 그린도면은 건설 쪽의 첫걸음입니다.</p>
+          <h2>이을 사이를 하나씩<br />늘려 갑니다</h2>
+          <p className="lead-p">공인중개에서 시작해 건설로 넓혔습니다. 사이로와 내집마련은 한 흐름으로 이어지고, 중개사수는 같은 공인중개 안에서 갈라집니다. 그린도면은 건설 쪽의 첫걸음입니다.</p>
           <RouteMap />
         </div>
       </section>

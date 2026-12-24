@@ -7,6 +7,35 @@ import View from '../components/View.jsx';
 import Lines from '../components/Lines.jsx';
 import useTitle from '../hooks/useTitle.js';
 
+/* 사이로를 만든 이유: 취소 전화 이야기와 사무소에서 들은 이야기(사이로 상세에만 나옵니다) */
+function SairoWhy() {
+  return (
+    <section className="tint" id="s-why">
+      <div className="wrap">
+        <div className="ab-g way-g">
+          <figure className="ab-ph">
+            <span className="pic"><img src="/img/field-test.jpg" alt="책상 위 노트북과 휴대전화에 사이로 화면이 떠 있는 모습" width="1179" height="943" loading="lazy" /></span>
+            <figcaption>2026년 9월 27일 노트북과 휴대전화로 사이로를 확인하는 모습</figcaption>
+          </figure>
+          <div className="lead">
+            <p className="eyebrow">만든 이유</p>
+            <h2>취소 전화 한 통에서 시작했습니다</h2>
+            <p>2026년 여름, 저희는 가까운 공인중개사 한 분이 일하는 모습을 지켜봤습니다. 손님의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 매물과 손님, 계약 일정은 엑셀과 달력에 손으로 적고 계셨습니다.</p>
+            <p>집을 보여 주는 일보다 약속을 맞추는 일이 더 길었습니다. 그 시간을 줄이는 일이 사이로의 첫걸음이었습니다.</p>
+          </div>
+        </div>
+        <h3 className="why-h">찾아간 사무소마다 같은 이야기가 나왔습니다</h3>
+        <div className="do3">
+          {S.heard.map((h, i) => (
+            <article className="card do" key={h[0]}><span className="num">0{i + 1}</span><h3>{h[0]}</h3><p>{h[1]}</p></article>
+          ))}
+        </div>
+        <p className="heard-n">들은 이야기는 다음에 고칠 일의 순서가 됩니다.</p>
+      </div>
+    </section>
+  );
+}
+
 export default function ServiceDetail({ slug }) {
   const s = S.services[slug];
   useTitle(s.name);
@@ -28,6 +57,8 @@ export default function ServiceDetail({ slug }) {
           <div className="svc-v"><View k={slug} n={0} /></div>
         </div>
       </section>
+
+      {slug === 'sairo' && <SairoWhy />}
 
       <section>
         <div className="wrap">

@@ -16,7 +16,7 @@ export const findNews = (id) => S.news.find((n) => n.id === id);
 
 /* 주소 뒤에 붙는 #이름 → 화면 안의 구역. 예: /about#path, /people#steps, /services#sairo */
 const SPOT = {
-  about: { goal: '#a-goal', heard: '#a-heard', path: '#a-path', story: '#a-story', rule: '#a-rule', history: '#a-history', tech: '#a-tech', info: '#a-info' },
+  about: { goal: '#a-goal', pairs: '#a-pairs', way: '#a-way', heard: '#a-way', path: '#a-path', story: '#a-way', rule: '#a-rule', history: '#a-history', tech: '#a-tech', info: '#a-info' },
   people: { dev: '#p-0', plan: '#p-1', design: '#p-2', steps: '#p-steps' },
 };
 

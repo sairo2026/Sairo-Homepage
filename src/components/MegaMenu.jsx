@@ -14,11 +14,11 @@ const newsOf = (k) => S.news.filter((n) => n.kind === k).slice(0, 3).map((n) => 
 const MEGA = {
   about: () => ({
     cols: [
-      { t: '목표와 길', to: '/about#goal', list: [['사이로의 목표', '/about#goal'], ['시작한 이유', '/about#story'], ['현장에서 들은 것', '/about#heard']] },
+      { t: '이름과 목적', to: '/about#goal', list: [['그 사이를 잇습니다', '/about#goal'], ['지금 잇고 있는 사이', '/about#pairs'], ['일하는 방식', '/about#way']] },
       { t: '걸어온 길', to: '/about#history', list: [['지금까지 온 곳', '/about#history'], ['나아가는 길', '/about#path'], ['일하는 기준', '/about#rule']] },
       { t: '회사 정보', to: '/about#info', list: [['사업자 정보', '/about#info'], ['문의하기', '/contact']] },
     ],
-    arts: [{ img: 'news/office.jpg', cap: <>중개사무소에서<br />시작한 팀</>, to: '/about#story' }],
+    arts: [{ img: 'news/office.jpg', cap: <>중개사무소에서<br />시작한 팀</>, to: '/about#way' }],
   }),
   services: () => ({
     cols: S.order.map((k, i) => {
