@@ -364,12 +364,10 @@ h1,h2,h3{letter-spacing:-.024em}
 .hero3 .hl,.deep .hl{color:var(--b3)}
 @media(hover:hover){.idx a{transition:background .2s,color .2s}.idx a:hover,.idx a:focus-visible{background:var(--b9);color:var(--b1)}.idx a:hover .idx-n b,.idx a:focus-visible .idx-n b{color:#fff}.idx a:hover .idx-k,.idx a:focus-visible .idx-k{color:var(--b3)}}
 @media(prefers-reduced-motion:reduce){.drop,.nav-chev,.idx a{transition:none}}
-/* 첫 화면: 사이로 회사 소개 문장 (2026-12-25) */
-.who{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px 64px;align-items:start;margin-bottom:96px;padding-bottom:72px;border-bottom:1px solid var(--cm-border)}
-.who-k{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:15px;line-height:24px;font-weight:600;color:var(--cm-fg-strong)}
-.who-k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cm-brand)}
-.who h2{margin:0;font-size:40px;line-height:56px;letter-spacing:-.01em}
-.who div p{font-size:18px;line-height:32px}
-.who div p+p{margin-top:16px}
-.who .link{display:inline-block;margin-top:24px}
-@media(max-width:900px){.who{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:56px;padding-bottom:40px}.who h2{font-size:28px;line-height:40px}.who div p{font-size:16px;line-height:28px}}
+/* 덜어 내기 (2026-12-25): 첫 화면은 서비스 한 번·소식만, 숫자와 걸어온 길은 회사 소개에 */
+.hero3.solo{padding-bottom:104px}.after-idx.flat{padding-top:var(--sec)}
+@media(min-width:901px){.board-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rule-g{align-items:center;gap:32px 64px;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.rule-g .tech{margin:0;background:rgba(16,17,58,.38)}.rule-g .tech h3{color:#fff}
+#a-info .info>div{min-height:56px}
+.tri svg{color:var(--cm-brand)}
+@media(max-width:900px){.hero3.solo{padding-bottom:56px}.rule-g{grid-template-columns:minmax(0,1fr)}}

@@ -16,8 +16,9 @@ export default function People() {
           <h1 tabIndex={-1}>세 사람이 함께 만듭니다</h1>
           <p className="lead-p">각자의 전문 분야를 바탕으로, 일의 경계를 넘어 함께 풉니다.</p>
           <div className="tri">
+            {/* 세 사람을 잇는 선. 이름 칸이 선 끝을 덮습니다 */}
             <svg viewBox="0 0 600 440" aria-hidden="true" preserveAspectRatio="none">
-              <path d="M300 40 560 400 40 400Z" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <path d="M300 40 560 440H40Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </svg>
             <ul>
               {S.people.map((p, i) => <li className={'tri-n tri-' + POS[i]} id={'p-' + i} key={p.name}><b>{p.name}</b><span>{p.title}</span></li>)}

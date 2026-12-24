@@ -115,17 +115,16 @@ export default function About() {
       </section>
 
       <section className="brand" id="a-rule">
-        <div className="wrap">
-          <p className="eyebrow">일하는 기준</p>
-          <h2>기술의 실효성과 편리성을 지키고 있는가?</h2>
-          <p>새 기능을 만들 때마다 이 질문을 먼저 합니다. 실제로 일이 줄어드는지, 처음 쓰는 분도 편한지 현장에서 확인합니다.</p>
-        </div>
-      </section>
-
-      <section className="sub slim" id="a-tech">
-        <div className="wrap two">
-          <h2 className="h3">사이로만의 기술</h2>
-          <p>특허 출원을 준비하고 있습니다. 자세한 내용은 출원 후 공개합니다.</p>
+        <div className="wrap two rule-g">
+          <div>
+            <p className="eyebrow">일하는 기준</p>
+            <h2>기술의 실효성과 편리성을 지키고 있는가?</h2>
+            <p>새 기능을 만들 때마다 이 질문을 먼저 합니다. 실제로 일이 줄어드는지, 처음 쓰는 분도 편한지 현장에서 확인합니다.</p>
+          </div>
+          <div className="tech" id="a-tech">
+            <h3>사이로만의 기술</h3>
+            <p>특허 출원을 준비하고 있습니다. 자세한 내용은 출원 후 공개합니다.</p>
+          </div>
         </div>
       </section>
 
