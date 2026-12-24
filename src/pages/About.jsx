@@ -35,9 +35,13 @@ export default function About() {
       <section className="ab-top" id="a-goal">
         <div className="wrap">
           <p className="eyebrow">회사 소개</p>
-          <h1 tabIndex={-1}>그 사이를 잇습니다</h1>
-          <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 서로 필요한데 아직 잘 이어지지 않은 둘을 찾고, 그 사이의 불편을 기술로 줄입니다.</p>
-          <p className="ab-lead">잇는 것으로 끝내지 않습니다. 이어진 양쪽이 모두 전보다 편해져야 합니다.</p>
+          <div className="ab-hero">
+            <h1 tabIndex={-1}>그 사이를<br />잇습니다</h1>
+            <div>
+              <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 서로 필요한데 아직 잘 이어지지 않은 둘을 찾고, 그 사이의 불편을 기술로 줄입니다.</p>
+              <p className="ab-lead">잇는 것으로 끝내지 않습니다. 이어진 양쪽이 모두 전보다 편해져야 합니다.</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -47,10 +51,13 @@ export default function About() {
           <ul className="pairs">
             {S.order.map((k) => {
               const o = S.services[k];
+              const [a, b] = o.pair.split(/[와과] /); /* '공인중개사와 손님' → 양쪽 낱말 */
               return (
                 <li key={k}>
                   <Link className="pair" to={'/services/' + k}>
-                    <b>{o.pair}</b>
+                    <span className="pair-x" role="img" aria-label={o.pair}>
+                      <b>{a}</b><i /><b>{b}</b>
+                    </span>
                     <span className="pair-n">{o.name}<State s={o} /></span>
                     <p>{o.pairLine || o.line}</p>
                   </Link>

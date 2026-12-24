@@ -328,3 +328,21 @@ h1,h2,h3{letter-spacing:-.024em}
 .bios em{font-style:normal;font-size:14px;line-height:22px;font-weight:600;color:var(--cm-brand);word-break:keep-all}
 @media(max-width:1100px){.pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.pairs{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:20px}.pair{padding:20px}.pair-n{margin-top:12px}.pairs-n{margin-top:24px;font-size:16px;line-height:28px}.why-h{margin-top:36px;font-size:20px;line-height:30px}}
+/* 회사 소개 맨 위: 왼쪽 큰 제목, 오른쪽 설명. 네 칸은 두 낱말을 선으로 이어 보여 준다 (2026-12-25) */
+.ab-top{padding-bottom:72px}
+.ab-hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:end;margin-top:16px;padding-bottom:56px;border-bottom:1px solid var(--cm-border)}
+.ab-hero h1{margin:0;font-size:72px;line-height:88px;letter-spacing:-.02em}
+.ab-hero .ab-lead{max-width:none;margin-top:0}
+.ab-hero .ab-lead+.ab-lead{margin-top:16px}
+#a-pairs h2{margin-bottom:0}
+.pairs{gap:16px}
+.pair{padding:0;overflow:hidden}
+.pair-x{display:flex;align-items:center;gap:10px;min-height:112px;padding:24px 20px;background:var(--gr-soft)}
+.pair-x b{flex:none;padding:8px 12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--cm-border);font-size:15px;line-height:22px;color:var(--cm-fg-strong);white-space:nowrap}
+.pair-x i{position:relative;flex:1;min-width:16px;height:2px;background:var(--cm-brand)}
+.pair-x i::before,.pair-x i::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--cm-brand)}
+.pair-x i::before{left:-2px}.pair-x i::after{right:-2px}
+.pair-n{margin:20px 24px 0;font-size:18px;line-height:28px}
+.pair p{margin:8px 24px 24px}
+@media(max-width:1100px){.ab-hero{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}.ab-hero h1{font-size:56px;line-height:72px}}
+@media(max-width:900px){.ab-top{padding-bottom:48px}.ab-hero{padding-bottom:32px}.ab-hero h1{font-size:40px;line-height:52px}.pair{padding:0}.pair-x{min-height:0;padding:18px 16px}.pair-n{margin:16px 20px 0}.pair p{margin:6px 20px 20px}}
