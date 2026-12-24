@@ -377,13 +377,13 @@ h1,h2,h3{letter-spacing:-.024em}
 .is-light .lm-sairo,.ll-sairo{--lc:#3334A5}.is-light .lm-naejip,.ll-naejip{--lc:#6566C8}.is-light .lm-jungaesasu,.ll-jungaesasu{--lc:#9697DE}.is-light .lm-greendrawing,.ll-greendrawing{--lc:#3FA07E}
 .lm-p{fill:none;stroke:var(--lc);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .2s}
 .lm-f{stroke-width:3}.lm-hit{fill:none;stroke:transparent;stroke-width:36}
-.lm-e{fill:#2A2B8A;stroke:var(--lc);stroke-width:3}.is-light .lm-e{fill:var(--cm-bg-subtle,#F6F6FB)}
+.lm-e{fill:none;stroke:var(--lc);stroke-width:3}
 .lm-n{fill:#fff;font-size:20px;font-weight:700;text-anchor:middle}.lm-s{fill:#C7C9F0;font-size:14px;font-weight:600;text-anchor:middle}
 .is-light .lm-n{fill:var(--cm-fg-strong)}.is-light .lm-s{fill:var(--cm-fg-muted)}.is-light .is-live .lm-s{fill:var(--cm-brand)}
-.lm-st circle{fill:#fff}.lm-st .lm-g{fill:#21226C;stroke:#8FD9B6;stroke-width:4}
-.is-light .lm-st circle{fill:var(--cm-brand)}.is-light .lm-st .lm-g{fill:var(--cm-bg-subtle,#F6F6FB);stroke:#3FA07E}
+.lm-st circle{fill:#fff}.lm-st .lm-g{fill:none;stroke:#8FD9B6;stroke-width:4}
+.is-light .lm-st circle{fill:var(--cm-brand)}.is-light .lm-st .lm-g{fill:none;stroke:#3FA07E}
 .lm-st text{fill:#E4E5FA;font-size:17px;font-weight:600;text-anchor:middle}.is-light .lm-st text{fill:var(--cm-fg)}.lm-st .lm-r{text-anchor:end}.lm-st .lm-a{text-anchor:start}
-.is-plan .lm-l:not(.is-live) .lm-p{stroke-dasharray:.02 .035}.is-plan .lm-l:not(.is-live) .lm-f{stroke-dasharray:.12 .16}
+.is-plan .lm-l:not(.is-live) .lm-p{stroke-dasharray:.02 .035}.is-plan .lm-l:not(.is-live) .lm-f{stroke-dasharray:.12 .16;stroke-dashoffset:.12}
 .lmap.is-light{max-width:820px;margin:40px auto 0}
 .lm-l{cursor:pointer}.lm-l:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}
 @media(hover:hover){.lmap:has(.lm-l:hover) .lm-l:not(:hover){opacity:.38}.lm-l{transition:opacity .2s}.lm-l:hover .lm-m{stroke-width:7}}
@@ -399,7 +399,7 @@ h1,h2,h3{letter-spacing:-.024em}
 @media(prefers-reduced-motion:reduce){.lm-l,.lm-p{transition:none}}
 @media(max-width:900px){.lm-n{font-size:24px}.lm-st text{font-size:21px}.lm-s{font-size:17px}.lmap.is-light{margin-top:24px}}
 /* 노선 하나(누구와 누구 사이) */
-.ll{flex:1;min-width:40px;height:44px;color:var(--lc)}
+.ll{display:flex;align-items:center;flex:1;min-width:48px;height:44px;color:var(--lc)}.ll-f{flex:none;overflow:visible}.ll-f.is-r{transform:scaleX(-1)}.ll-t{flex:1;height:2px;margin:0 -1px;background:currentColor}
 .pair-x.is-bare{min-height:0;padding:0;background:none;max-width:400px;margin-bottom:14px}.pair-x.is-bare b{padding:5px 11px;font-size:14px;line-height:20px}.pair-x.is-bare .ll{height:36px}
 .pair-x.is-top{max-width:440px;margin-bottom:20px}
 .tri svg path{stroke-linecap:round}

@@ -11,28 +11,39 @@ const LINES = [
   { k: 'jungaesasu', d: 'M250 196H214C184 196 184 104 154 104H96', ends: [[96, 104, 52, 82], [96, 104, 52, 126]], at: [146, 62] },
   { k: 'naejip', d: 'M250 208H330C364 208 364 282 398 282H468', ends: [[468, 282, 520, 250], [468, 282, 528, 282], [468, 282, 520, 314]], at: [424, 244] },
   { k: 'sairo', d: 'M250 196H330C364 196 364 112 398 112H468', ends: [[468, 112, 520, 80], [468, 112, 528, 112], [468, 112, 520, 144]], at: [424, 72] },
-  { k: 'greendrawing', d: 'M52 372H528', ends: [], at: [290, 334] },
+  { k: 'greendrawing', d: 'M60 372H520', ends: [], at: [290, 334] },
 ];
 /* 작은 그림에서 양 끝의 갈래 수 [왼쪽, 오른쪽] */
 const FAN = { sairo: [1, 3], naejip: [3, 3], jungaesasu: [1, 2], greendrawing: [1, 1] };
-const YS = { 1: [28], 2: [14, 42], 3: [8, 28, 48] };
+/* 끝 점(반지름 r)의 테두리에서 선을 멈춥니다 */
+function cut(x1, y1, x2, y2, r) {
+  const len = Math.hypot(x2 - x1, y2 - y1);
+  return `${(x2 - ((x2 - x1) * r) / len).toFixed(1)} ${(y2 - ((y2 - y1) * r) / len).toFixed(1)}`;
+}
 
 function pairOf(k) {
   return S.services[k].pair.split(/[와과] /); /* '공인중개사와 손님' → ['공인중개사', '손님'] */
 }
 
+const FY = { 1: [22], 2: [12, 32], 3: [7, 22, 37] };
+
+/* 한쪽 끝: 가운데 선에서 부드럽게 갈라져 점으로 끝납니다. 크기를 늘리지 않고 그대로 그려 선 굵기와 점이 일정합니다 */
+function Fan({ n, right }) {
+  const d = FY[n].map((y) => (y === 22 ? 'M23 22H5' : `M23 22C14 22 14 ${y} 5 ${y}`)).join('');
+  return (
+    <svg className={'ll-f' + (right ? ' is-r' : '')} width="22" height="44" viewBox="0 0 22 44">
+      <path d={d} fill="none" stroke="currentColor" strokeWidth="2" />
+      {FY[n].map((y) => <circle key={y} cx="5" cy={y} r="4" fill="currentColor" />)}
+    </svg>
+  );
+}
+
 export function LinkLine({ k }) {
   const [l, r] = FAN[k];
-  const fan = (n, x0, x1) => n === 1 ? `M${x0} 28H${x1}` : YS[n].map((y) => `M${x0} 28L${x1} ${y}`).join('');
-  const dots = (n, x) => YS[n].map((y) => `M${x} ${y}h0`).join('');
   return (
-    <svg className={'ll ll-' + k} viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeLinecap="round">
-        <path d="M44 28H156" strokeWidth="3" vectorEffect="non-scaling-stroke" />
-        <path d={fan(l, 44, 7) + fan(r, 156, 193)} strokeWidth="2" vectorEffect="non-scaling-stroke" />
-        <path d={dots(l, 7) + dots(r, 193)} strokeWidth="9" vectorEffect="non-scaling-stroke" />
-      </g>
-    </svg>
+    <span className={'ll ll-' + k} aria-hidden="true">
+      <Fan n={l} /><span className="ll-t" /><Fan n={r} right />
+    </span>
   );
 }
 
@@ -56,7 +67,7 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
             <Link to={'/services/' + k} className={'lm-l lm-' + k + (s.state === '운영 중' ? ' is-live' : '')} aria-label={s.name + ' ' + s.state + ', ' + s.pair + ' 사이'} key={k}>
               <path className="lm-hit" d={d} />
               <path className="lm-p lm-m" d={d} pathLength="1" />
-              {ends.map(([x1, y1, x2, y2]) => <path className="lm-p lm-f" key={x2 + '-' + y2} d={`M${x1} ${y1}L${x2} ${y2}`} pathLength="1" />)}
+              {ends.map(([x1, y1, x2, y2]) => <path className="lm-p lm-f" key={x2 + '-' + y2} d={`M${x1} ${y1}L${cut(x1, y1, x2, y2, 6)}`} pathLength="1" />)}
               {ends.map(([, , x, y]) => <circle className="lm-e" key={x + '.' + y} cx={x} cy={y} r="6" />)}
               <text className="lm-n" x={at[0]} y={at[1]}>{s.name}</text>
               <text className="lm-s" x={at[0]} y={at[1] + 21}>{s.state}</text>
