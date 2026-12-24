@@ -408,3 +408,13 @@ h1,h2,h3{letter-spacing:-.024em}
 .pair-x.is-bare{min-height:0;padding:0;background:none;max-width:400px;margin-bottom:14px}.pair-x.is-bare b{padding:5px 11px;font-size:14px;line-height:20px}.pair-x.is-bare .ll{height:36px}
 .pair-x.is-top{max-width:440px;margin-bottom:20px}
 .tri svg path{stroke-linecap:round}
+/* 회사 소개 재구성 (2026-12-25): 미션·비전 두 칸, 핵심 가치 네 칸 */
+.ab-top .ab-hero{border-bottom:0;padding-bottom:0}
+.mv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:72px;scroll-margin-top:100px}
+.mv-c{padding:36px 36px 40px;border-radius:20px;background:var(--gr-soft)}
+.mv-c h2{margin:10px 0 12px;font-size:28px;line-height:40px}.mv-c p:last-child{margin:0;font-size:17px;line-height:30px;color:var(--cm-fg)}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:56px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.22)}
+.vals li{padding:28px 24px 0 0}.vals li+li{padding-left:24px;border-left:1px solid rgba(255,255,255,.22)}
+.vals h3{margin:0 0 8px;font-size:20px;line-height:30px;color:#fff}.vals p{margin:0;font-size:16px;line-height:28px;color:rgba(255,255,255,.82)}
+#a-way h2{margin-bottom:0}.info-l{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0}
+@media(max-width:900px){.mv{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}.mv-c{padding:24px 20px 26px}.mv-c h2{font-size:22px;line-height:32px}.vals{grid-template-columns:minmax(0,1fr);margin-top:32px}.vals li,.vals li+li{padding:20px 0;border-left:0;border-bottom:1px solid rgba(255,255,255,.22)}.vals li:last-child{border-bottom:0;padding-bottom:0}}

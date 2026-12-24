@@ -13,7 +13,7 @@ import State from './State.jsx';
 
 /* 메뉴 아래에 뜨는 작은 목록. [글, 주소, 옆에 붙는 표시]. 목록이 없는 메뉴(구성원, 뉴스)는 바로 이동합니다 */
 const DROP = {
-  about: [['목표', '/about#goal'], ['사업 영역', '/about#pairs'], ['일하는 방식', '/about#way'], ['연혁', '/about#history'], ['회사 정보', '/about#info']],
+  about: [['미션과 비전', '/about#mission'], ['핵심 가치', '/about#rule'], ['일하는 방식', '/about#way'], ['연혁', '/about#history'], ['회사 정보', '/about#info']],
   services: S.order.map((k) => [S.services[k].name, '/services/' + k, <State s={S.services[k]} key={k} />]),
 };
 

@@ -1,13 +1,11 @@
-/* 회사 소개 ( /about ): 목표 → 사업 영역 → 일하는 방식 → 연혁 → 사업 계획 → 원칙과 기술 → 회사 정보.
+/* 회사 소개 ( /about ): 정체성 → 미션과 비전 → 핵심 가치 → 일하는 방식 → 연혁 → 회사 정보.
+   회사 이야기만 둡니다. 서비스마다 다른 배경과 검증 과정은 서비스 상세에 있습니다(2026-12-25).
    구역마다 id가 있어 /about#path 처럼 바로 갈 수 있습니다(이름표는 lib/paths.js). */
 import { Link } from 'react-router-dom';
 import { SITE as S } from '../content.js';
 import { asset } from '../lib/paths.js';
 import { TextLink } from '../components/Go.jsx';
 import { Chevron } from '../components/Icons.jsx';
-import State from '../components/State.jsx';
-import LinkMap, { Between } from '../components/LinkMap.jsx';
-import Facts from '../components/Facts.jsx';
 import Cta from '../components/Cta.jsx';
 import useTitle from '../hooks/useTitle.js';
 
@@ -34,52 +32,49 @@ export default function About() {
     <>
       <section className="ab-top" id="a-goal">
         <div className="wrap">
-          <p className="eyebrow">목표</p>
+          <p className="eyebrow">회사 소개</p>
           <div className="ab-hero">
             <h1 tabIndex={-1}>그 <span className="hl">사이</span>를<br />잇습니다</h1>
             <div>
-              <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 서로 필요한데 아직 잘 이어지지 않은 둘을 찾고, 그 사이의 불편을 기술로 줄입니다.</p>
+              <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 연결이 필요한 대상들을 발견하고, 그 사이의 불편함과 비효율을 기술로 해결합니다.</p>
               <p className="ab-lead">잇는 것으로 끝내지 않습니다.<br />이어진 양쪽 모두가 전보다 편해지도록 만듭니다.</p>
             </div>
+          </div>
+          <div className="mv" id="a-mission">
+            {[['미션', S.mission], ['비전', S.vision]].map(([t, m]) => (
+              <article className="mv-c" key={t}>
+                <p className="eyebrow">{t}</p>
+                <h2>{m[0]}</h2>
+                <p>{m[1]}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="tight" id="a-pairs">
+      <section className="brand" id="a-rule">
         <div className="wrap">
-          <p className="eyebrow">사업 영역</p>
-          <h2>공인중개와 건설, <span className="hl">네 가지 서비스</span></h2>
-          <ul className="pairs">
-            {S.order.map((k) => {
-              const o = S.services[k];
-              return (
-                <li key={k}>
-                  <Link className="pair" to={'/services/' + k}>
-                    <Between k={k} />
-                    <span className="pair-n">{o.name}<State s={o} /></span>
-                    <p>{o.pairLine || o.line}</p>
-                  </Link>
-                </li>
-              );
-            })}
+          <div className="two rule-g">
+            <div>
+              <p className="eyebrow">핵심 가치</p>
+              <h2>기술의 실효성과 편리성을 지키고 있는가?</h2>
+              <p>새 기능을 만들 때마다 이 질문을 먼저 합니다.</p>
+            </div>
+            <div className="tech" id="a-tech">
+              <h3>사이로만의 기술</h3>
+              <p>특허 출원을 준비하고 있습니다. 자세한 내용은 출원 후 공개합니다.</p>
+            </div>
+          </div>
+          <ul className="vals">
+            {S.values.map((v) => <li key={v[0]}><h3>{v[0]}</h3><p>{v[1]}</p></li>)}
           </ul>
-          <p className="pairs-n">만드는 서비스는 달라도 시작과 목적은 같습니다.</p>
         </div>
       </section>
 
       <section className="tint" id="a-way">
         <div className="wrap">
-          <div className="ab-g way-g">
-            <figure className="ab-ph">
-              <span className="pic"><img src="/news/office.jpg" alt="중개사무소 책상에서 노트북으로 사이로를 보는 모습" width="1120" height="630" loading="lazy" /></span>
-              <figcaption>2026년 9월 중개사무소 방문 당시</figcaption>
-            </figure>
-            <div className="lead">
-              <p className="eyebrow">일하는 방식</p>
-              <h2><span className="hl">현장</span>에서 시작하는 개발</h2>
-              <p>시작은 2026년 여름, 가까운 공인중개사 한 분의 취소 전화였습니다. 손님의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 그 사이를 잇는 일이 첫 서비스 사이로가 되었습니다.</p>
-            </div>
-          </div>
+          <p className="eyebrow">일하는 방식</p>
+          <h2>문제를 발견하고, 연결을 만들고,<br />변화를 확인합니다</h2>
           <div className="do3">
             {S.ways.map((h, i) => (
               <article className="card do" key={h[0]}><span className="num">0{i + 1}</span><h3>{h[0]}</h3><p>{h[1]}</p></article>
@@ -92,7 +87,6 @@ export default function About() {
         <div className="wrap">
           <p className="eyebrow">연혁</p>
           <h2>2026년 9월부터 지금까지</h2>
-          <Facts className="facts facts-l" />
           <div className="two ab-h">
             <figure className="ab-aw">
               <span className="pic"><img src={asset(a.src)} alt={a.alt} width="1280" height="720" loading="lazy" /></span>
@@ -103,32 +97,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="sub" id="a-path">
-        <div className="wrap">
-          <p className="eyebrow">사업 계획</p>
-          <h2>서비스 확장 순서</h2>
-          <p className="lead-p">공인중개에서 시작해 건설로 넓혔습니다. 사이로와 내집마련은 한 흐름으로 이어지고, 중개사수는 같은 공인중개 안에서 갈라집니다. 그린도면은 건설 쪽의 첫걸음입니다.</p>
-          <LinkMap tone="light" plan />
-        </div>
-      </section>
-
-      <section className="brand" id="a-rule">
-        <div className="wrap two rule-g">
-          <div>
-            <p className="eyebrow">원칙</p>
-            <h2>기술의 실효성과 편리성을 지키고 있는가?</h2>
-            <p>새 기능을 만들 때마다 이 질문을 먼저 합니다. 실제로 일이 줄어드는지, 처음 쓰는 분도 편한지 현장에서 확인합니다.</p>
-          </div>
-          <div className="tech" id="a-tech">
-            <h3>사이로만의 기술</h3>
-            <p>특허 출원을 준비하고 있습니다. 자세한 내용은 출원 후 공개합니다.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="a-info">
+      <section className="sub" id="a-info">
         <div className="wrap two">
-          <div><h2>회사 정보</h2><TextLink a={['구성원 보기', '#/people']} /></div>
+          <div><h2>회사 정보</h2><p className="info-l"><TextLink a={['만드는 서비스 보기', '#/services']} /><TextLink a={['구성원 보기', '#/people']} /></p></div>
           <dl className="info">
             {S.info.map((r) => <div key={r[0]}><dt>{r[0]}</dt><dd>{r[1]}</dd></div>)}
           </dl>

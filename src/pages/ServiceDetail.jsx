@@ -31,7 +31,7 @@ function SairoWhy() {
             <article className="card do" key={h[0]}><span className="num">0{i + 1}</span><h3>{h[0]}</h3><p>{h[1]}</p></article>
           ))}
         </div>
-        <p className="heard-n">들은 이야기는 다음에 고칠 일의 순서가 됩니다.</p>
+        <p className="heard-n">{S.steps[0][2]} 들은 이야기는 다음에 고칠 일의 순서가 됩니다.</p>
       </div>
     </section>
   );
