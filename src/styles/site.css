@@ -258,8 +258,8 @@ h1,h2,h3{letter-spacing:-.024em}
  .roles{margin-top:32px}.roles th,.roles td{padding:12px 6px 12px 0}.roles thead a{font-size:16px;line-height:24px}.roles thead small{display:none}.roles tbody th{font-size:15px;line-height:24px}.rl{padding:2px 9px;font-size:13px;line-height:20px}.scr-mock:has(.gmock){padding:16px 12px 12px}}
 
 /* 이룬 것: 가장 중요한 첫 칸(서비스 공개)을 강조 */
-.steps li:last-child{background:var(--gr-soft);color:inherit}.steps li:last-child b{color:var(--cm-brand)}.steps li:last-child h3{color:var(--cm-fg-strong)}.steps li:first-child{background:var(--gr-sky);color:var(--b1)}.steps li:first-child :is(b,h3){color:#fff}.steps b{font-size:15px;font-variant-numeric:tabular-nums}
-@media(min-width:901px){.steps{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.steps li:last-child{background:var(--gr-soft);color:inherit}.steps li:last-child b{color:var(--cm-brand)}.steps li:last-child h3{color:var(--cm-fg-strong)}.steps li.main{background:var(--gr-sky);color:var(--b1)}.steps li.main :is(b,h3){color:#fff}.steps b{font-size:15px;font-variant-numeric:tabular-nums}
+@media(min-width:901px){.steps{grid-template-columns:1fr 1fr 1.4fr 1fr}}
 
 /* v5: 회사 소개 = 큰 목표 → 출발점 → 나아가는 길 → 지금까지 온 곳. 숫자 줄은 칸 수가 늘어도 이어짐 */
 .ab-top{padding-bottom:56px}.ab-top h1{font-size:48px;line-height:64px}.ab-lead{max-width:760px;margin-top:24px;font-size:20px;line-height:36px}

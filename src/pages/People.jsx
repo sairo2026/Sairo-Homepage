@@ -33,7 +33,7 @@ export default function People() {
         <div className="wrap">
           <h2>지금까지 이룬 것</h2>
           <ol className="steps">
-            {S.steps.map((s) => <li key={s[1]}><b>{s[0]}</b><h3>{s[1]}</h3><p>{s[2]}</p></li>)}
+            {S.steps.map((s) => <li key={s[1]} className={s[3] || undefined}><b>{s[0]}</b><h3>{s[1]}</h3><p>{s[2]}</p></li>)}
           </ol>
         </div>
       </section>
