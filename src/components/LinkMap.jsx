@@ -1,8 +1,9 @@
 /* 잇는 그림: 사람과 공간이 역이고, 서비스가 그 사이를 잇는 노선입니다.
    - LinkMap: 전체 그림. 공인중개사에서 손님(사이로), 대학생(내집마련), 신입 중개사(중개사수)로 세 노선이 뻗고,
-     도면과 완성될 공간을 잇는 노선(그린도면)이 따로 있습니다. 노선을 누르면 그 서비스로 갑니다.
+     도면과 설계사를 잇는 노선(그린도면)이 따로 있습니다. 노선을 누르면 그 서비스로 갑니다.
      tone="light"는 밝은 바탕용, plan은 아직 운영 전인 노선을 점선으로, draw는 처음 보일 때 선이 그려집니다.
    - LinkLine: 노선 하나만 뗀 작은 그림. 양 끝이 몇 갈래인지는 아래 FAN에 적습니다(한쪽이 여럿이면 여러 갈래). */
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE as S } from '../content.js';
 
@@ -61,9 +62,27 @@ export function Between({ k, className = '' }) {
 }
 
 export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
+  /* draw: 5초마다 선을 다시 그립니다. 살짝 사라졌다가(0.4초) 처음부터 그려집니다.
+     마우스를 올린 노선만 진해지는 강조는 그려지는 동안에도 그대로 작동합니다.
+     탭이 가려졌을 때와 움직임 줄이기 설정일 때는 건너뜁니다 */
+  const box = useRef(null);
+  const [turn, setTurn] = useState(0);
+  const [out, setOut] = useState(false);
+  useEffect(() => {
+    if (!draw || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    let t;
+    const id = setInterval(() => {
+      const el = box.current;
+      if (!el || document.hidden) return;
+      setOut(true);
+      t = setTimeout(() => { setTurn((n) => n + 1); setOut(false); }, 400);
+    }, 5000);
+    return () => { clearInterval(id); clearTimeout(t); };
+  }, [draw]);
   return (
-    <figure className={'lmap is-' + tone + (plan ? ' is-plan' : '') + (draw ? ' is-draw' : '')}>
-      <svg viewBox="0 0 580 420" role="group" aria-label="사이로가 잇는 사이. 공인중개사와 손님을 사이로가, 공인중개사와 대학생을 내집마련이, 현직 중개사와 신입 중개사를 중개사수가, 도면과 완성될 공간을 그린도면이 잇는다">
+    <figure ref={box} className={'lmap is-' + tone + (plan ? ' is-plan' : '') + (draw ? ' is-draw' : '') + (out ? ' is-out' : '')}>
+      <svg viewBox="0 0 580 420" role="group" aria-label="사이로가 잇는 사이. 공인중개사와 손님을 사이로가, 공인중개사와 대학생을 내집마련이, 현직 중개사와 신입 중개사를 중개사수가, 도면과 설계사를 그린도면이 잇는다">
+        <g className="lm-lines" key={turn}>
         {LINES.map(({ k, d, ends, at }) => {
           const s = S.services[k];
           return (
@@ -77,6 +96,7 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
             </Link>
           );
         })}
+        </g>
         <g className="lm-st">
           <circle cx="250" cy="202" r="15" />
           <text x="250" y="244">공인중개사</text>
@@ -85,7 +105,7 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
           <text className="lm-a" x="44" y="156">신입 중개사</text>
           <circle className="lm-g" cx="52" cy="372" r="8" /><circle className="lm-g" cx="528" cy="372" r="8" />
           <text className="lm-a" x="44" y="404">도면</text>
-          <text className="lm-r" x="536" y="404">완성될 공간</text>
+          <text className="lm-r" x="536" y="404">설계사</text>
         </g>
       </svg>
     </figure>

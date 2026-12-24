@@ -395,6 +395,8 @@ h1,h2,h3{letter-spacing:-.024em}
  .is-draw .lm-jungaesasu .lm-m{animation-delay:.8s}.is-draw .lm-jungaesasu :is(.lm-f,.lm-e,.lm-n,.lm-s){animation-delay:1.5s}
  .is-draw .lm-greendrawing .lm-m{animation-delay:1.1s}.is-draw .lm-greendrawing :is(.lm-n,.lm-s){animation-delay:1.8s}
 }
+.is-out :is(.lm-p,.lm-n,.lm-s){animation:lm-out .4s 0s ease-in forwards!important}
+@keyframes lm-out{from{opacity:1}to{opacity:0}}
 @keyframes lm-draw{from{opacity:1}to{opacity:1;stroke-dashoffset:0}}@keyframes lm-in{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lm-l,.lm-p{transition:none}}
 @media(max-width:900px){.lm-n{font-size:24px}.lm-st text{font-size:21px}.lm-s{font-size:17px}.lmap.is-light{margin-top:24px}}
