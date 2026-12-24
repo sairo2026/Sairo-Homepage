@@ -20,7 +20,7 @@ export default function Home() {
         <div className="wrap hero-g">
           <div className="hero-tx">
             <p className="eyebrow">부동산·공간 분야 소프트웨어 회사</p>
-            <h1 tabIndex={-1}>공간과 사람,<br />그 사이를 잇습니다.</h1>
+            <h1 tabIndex={-1}>공간과 사람,<br />그 <span className="hl">사이</span>를 잇습니다.</h1>
             <p>하나의 공간이 누군가의 집이 되기까지 많은 사람이 일합니다. 사이로는 그 사이에서 끊기는 일을 기술로 잇습니다.</p>
             <div className="acts">
               <Btn a={['서비스 보기', '#/services']} kind="white" />
@@ -51,7 +51,7 @@ export default function Home() {
       <section className="after-idx">
         <div className="wrap">
           <div className="row-h">
-            <h2>공인중개에서 건설까지,<br />네 가지 서비스를 만듭니다</h2>
+            <h2>공인중개에서 건설까지,<br /><span className="hl">네 가지 서비스</span>를 만듭니다</h2>
             <TextLink a={['서비스 모두 보기', '#/services']} />
           </div>
           <RouteMap />
@@ -78,7 +78,7 @@ export default function Home() {
       {/* 남색 띠: 현장 확인과 숫자 줄 */}
       <section className="deep">
         <div className="wrap two">
-          <h2>현장에서<br />확인하며 왔습니다</h2>
+          <h2><span className="hl">현장</span>에서<br />확인하며 왔습니다</h2>
           <div>
             <p>출시 전에는 중개사무소에서 시험판을 함께 써 보았고, 출시 뒤에도 사무소를 찾아가 이야기를 듣습니다. <TextLink a={['회사 소개 보기', '#/about']} /></p>
             <div className="tech">

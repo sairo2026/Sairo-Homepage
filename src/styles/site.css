@@ -346,3 +346,21 @@ h1,h2,h3{letter-spacing:-.024em}
 .pair p{margin:8px 24px 24px}
 @media(max-width:1100px){.ab-hero{grid-template-columns:minmax(0,1fr);gap:24px;align-items:start}.ab-hero h1{font-size:56px;line-height:72px}}
 @media(max-width:900px){.ab-top{padding-bottom:48px}.ab-hero{padding-bottom:32px}.ab-hero h1{font-size:40px;line-height:52px}.pair{padding:0}.pair-x{min-height:0;padding:18px 16px}.pair-n{margin:16px 20px 0}.pair p{margin:6px 20px 20px}}
+
+/* 상단 메뉴 아래 작은 목록, 제목 강조색, 첫 화면 서비스 네 칸 (2026-12-25) */
+.nav-w{position:relative}
+.nav-i{display:inline-flex;align-items:center;gap:6px}
+.nav-chev{width:12px;height:12px;transition:transform .15s}
+.nav-i[aria-expanded=true]{color:var(--cm-brand)}
+.nav-i[aria-expanded=true] .nav-chev{transform:rotate(180deg)}
+.is-over .nav-i[aria-expanded=true]{color:#fff}
+.drop{position:absolute;top:100%;left:50%;z-index:2;width:224px;padding-top:8px;opacity:0;visibility:hidden;transform:translate(-50%,-4px);transition:opacity .15s,transform .15s,visibility 0s .15s}
+.drop.is-on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.drop ul{margin:0;padding:8px;list-style:none;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--cm-border),0 20px 40px -16px rgba(16,17,58,.28)}
+.drop a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 16px;border-radius:8px;font-size:15px;line-height:24px;font-weight:500;color:var(--cm-fg);transition:background .15s,color .15s}
+.drop a:hover,.drop a:focus-visible{background:var(--cm-brand-subtle);color:var(--cm-brand)}
+.drop .state{flex:none;padding:1px 8px;font-size:12px;line-height:20px}
+.hl{color:var(--cm-brand)}
+.hero3 .hl,.deep .hl{color:var(--b3)}
+@media(hover:hover){.idx a{transition:background .2s,color .2s}.idx a:hover,.idx a:focus-visible{background:var(--b9);color:var(--b1)}.idx a:hover .idx-n b,.idx a:focus-visible .idx-n b{color:#fff}.idx a:hover .idx-k,.idx a:focus-visible .idx-k{color:var(--b3)}}
+@media(prefers-reduced-motion:reduce){.drop,.nav-chev,.idx a{transition:none}}

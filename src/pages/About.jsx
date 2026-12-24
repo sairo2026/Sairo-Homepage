@@ -36,7 +36,7 @@ export default function About() {
         <div className="wrap">
           <p className="eyebrow">회사 소개</p>
           <div className="ab-hero">
-            <h1 tabIndex={-1}>그 사이를<br />잇습니다</h1>
+            <h1 tabIndex={-1}>그 <span className="hl">사이</span>를<br />잇습니다</h1>
             <div>
               <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 서로 필요한데 아직 잘 이어지지 않은 둘을 찾고, 그 사이의 불편을 기술로 줄입니다.</p>
               <p className="ab-lead">잇는 것으로 끝내지 않습니다. 이어진 양쪽이 모두 전보다 편해져야 합니다.</p>
@@ -47,7 +47,7 @@ export default function About() {
 
       <section className="tight" id="a-pairs">
         <div className="wrap">
-          <h2>지금 잇고 있는 사이</h2>
+          <h2>지금 잇고 있는 <span className="hl">사이</span></h2>
           <ul className="pairs">
             {S.order.map((k) => {
               const o = S.services[k];
@@ -78,7 +78,7 @@ export default function About() {
             </figure>
             <div className="lead">
               <p className="eyebrow">일하는 방식</p>
-              <h2>사이는 현장에서 찾습니다</h2>
+              <h2>사이는 <span className="hl">현장</span>에서 찾습니다</h2>
               <p>시작은 2026년 여름, 가까운 공인중개사 한 분의 취소 전화였습니다. 손님의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 그 사이를 잇는 일이 첫 서비스 사이로가 되었습니다.</p>
             </div>
           </div>
@@ -93,7 +93,7 @@ export default function About() {
       <section id="a-history">
         <div className="wrap">
           <p className="eyebrow">지금까지 온 곳</p>
-          <h2>현장에서 확인하며 왔습니다</h2>
+          <h2><span className="hl">현장</span>에서 확인하며 왔습니다</h2>
           <Facts className="facts facts-l" />
           <div className="two ab-h">
             <figure className="ab-aw">
@@ -108,7 +108,7 @@ export default function About() {
       <section className="sub" id="a-path">
         <div className="wrap">
           <p className="eyebrow">나아가는 길</p>
-          <h2>이을 사이를 하나씩<br />늘려 갑니다</h2>
+          <h2><span className="hl">이을 사이</span>를 하나씩<br />늘려 갑니다</h2>
           <p className="lead-p">공인중개에서 시작해 건설로 넓혔습니다. 사이로와 내집마련은 한 흐름으로 이어지고, 중개사수는 같은 공인중개 안에서 갈라집니다. 그린도면은 건설 쪽의 첫걸음입니다.</p>
           <RouteMap />
         </div>
