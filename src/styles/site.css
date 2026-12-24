@@ -383,13 +383,13 @@ h1,h2,h3{letter-spacing:-.024em}
 .lm-st circle{fill:#fff}.lm-st .lm-g{fill:none;stroke:#8FD9B6;stroke-width:4}
 .is-light .lm-st circle{fill:var(--cm-brand)}.is-light .lm-st .lm-g{fill:none;stroke:#3FA07E}
 .lm-st text{fill:#E4E5FA;font-size:17px;font-weight:600;text-anchor:middle}.is-light .lm-st text{fill:var(--cm-fg)}.lm-st .lm-r{text-anchor:end}.lm-st .lm-a{text-anchor:start}
-.is-plan .lm-l:not(.is-live) .lm-p{stroke-dasharray:.02 .035}.is-plan .lm-l:not(.is-live) .lm-f{stroke-dasharray:.12 .16;stroke-dashoffset:.12}
+.is-plan .lm-l:not(.is-live) .lm-p{stroke-dasharray:.02 .035}.is-plan .lm-l:not(.is-live) .lm-f{stroke-dasharray:.1 .14;stroke-dashoffset:.1}.is-plan .lm-greendrawing .lm-p{stroke-dasharray:.02 .034444}
 .lmap.is-light{max-width:820px;margin:40px auto 0}
 .lm-l{cursor:pointer}.lm-l:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:8px}
-@media(hover:hover){.lmap:has(.lm-l:hover) .lm-l:not(:hover){opacity:.38}.lm-l{transition:opacity .2s}.lm-l:hover .lm-m{stroke-width:7}}
+@media(hover:hover){.lmap:has(.lm-l:hover) .lm-l:not(:hover){opacity:.38}.lm-l{transition:opacity .2s}.lm-l:hover .lm-m{stroke-width:7}.lm-l:hover .lm-f{stroke-width:4}}
 @media(prefers-reduced-motion:no-preference){
  .is-draw .lm-p{opacity:0;stroke-dasharray:1;stroke-dashoffset:1;animation:lm-draw .8s cubic-bezier(.4,0,.2,1) forwards}.is-draw .lm-f{animation-duration:.3s}
- .is-draw .lm-e,.is-draw .lm-n,.is-draw .lm-s{opacity:0;animation:lm-in .3s ease-out forwards}
+ .is-draw .lm-n,.is-draw .lm-s{opacity:0;animation:lm-in .3s ease-out forwards}
  .is-draw .lm-sairo .lm-m{animation-delay:.2s}.is-draw .lm-sairo :is(.lm-f,.lm-e,.lm-n,.lm-s){animation-delay:.9s}
  .is-draw .lm-naejip .lm-m{animation-delay:.5s}.is-draw .lm-naejip :is(.lm-f,.lm-e,.lm-n,.lm-s){animation-delay:1.2s}
  .is-draw .lm-jungaesasu .lm-m{animation-delay:.8s}.is-draw .lm-jungaesasu :is(.lm-f,.lm-e,.lm-n,.lm-s){animation-delay:1.5s}

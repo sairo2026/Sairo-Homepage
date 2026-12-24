@@ -15,10 +15,13 @@ const LINES = [
 ];
 /* 작은 그림에서 양 끝의 갈래 수 [왼쪽, 오른쪽] */
 const FAN = { sairo: [1, 3], naejip: [3, 3], jungaesasu: [1, 2], greendrawing: [1, 1] };
-/* 끝 점(반지름 r)의 테두리에서 선을 멈춥니다 */
-function cut(x1, y1, x2, y2, r) {
-  const len = Math.hypot(x2 - x1, y2 - y1);
-  return `${(x2 - ((x2 - x1) * r) / len).toFixed(1)} ${(y2 - ((y2 - y1) * r) / len).toFixed(1)}`;
+/* 갈래 하나: 가운데 선에서 부드럽게 갈라져 끝 점(반지름 r)의 테두리에서 멈춥니다. 작은 그림(Fan)과 같은 모양 */
+function branch(x1, y1, x2, y2, r) {
+  const dir = x2 > x1 ? 1 : -1;
+  const xe = x2 - dir * r;
+  if (y1 === y2) return `M${x1} ${y1}H${xe}`;
+  const h = (Math.abs(xe - x1) / 2) * dir;
+  return `M${x1} ${y1}C${x1 + h} ${y1} ${xe - h} ${y2} ${xe} ${y2}`;
 }
 
 function pairOf(k) {
@@ -67,7 +70,7 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
             <Link to={'/services/' + k} className={'lm-l lm-' + k + (s.state === '운영 중' ? ' is-live' : '')} aria-label={s.name + ' ' + s.state + ', ' + s.pair + ' 사이'} key={k}>
               <path className="lm-hit" d={d} />
               <path className="lm-p lm-m" d={d} pathLength="1" />
-              {ends.map(([x1, y1, x2, y2]) => <path className="lm-p lm-f" key={x2 + '-' + y2} d={`M${x1} ${y1}L${cut(x1, y1, x2, y2, 6)}`} pathLength="1" />)}
+              {ends.map(([x1, y1, x2, y2]) => <path className="lm-p lm-f" key={x2 + '-' + y2} d={branch(x1, y1, x2, y2, 6)} pathLength="1" />)}
               {ends.map(([, , x, y]) => <circle className="lm-e" key={x + '.' + y} cx={x} cy={y} r="6" />)}
               <text className="lm-n" x={at[0]} y={at[1]}>{s.name}</text>
               <text className="lm-s" x={at[0]} y={at[1] + 21}>{s.state}</text>
