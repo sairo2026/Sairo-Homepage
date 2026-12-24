@@ -61,7 +61,7 @@ export const SITE = {
       press: [{ src: 'news/article.jpg', kind: '행사 보도', from: '스타트업레시피', date: '2026.12.12', title: 'AI 시대 살아남는 스타트업의 조건은?', url: 'https://startuprecipe.co.kr/archives/5844615' }, { src: 'news/notice.jpg', kind: '대회 공고', from: '올콘', date: '2026.11.10', title: '2026 SVC Seoul AI 해커톤 with 현대건설', url: 'https://www.all-con.co.kr/view/contest/544942' }],
       link: ['그린도면 자세히 보기', '#/services/greendrawing'] },
     { id: 'six-offices', kind: 'service', date: '2026.12.10', title: '사이로, 중개사무소 6곳 방문 시연',
-      pic: { src: 'img/sairo-home.webp', alt: '사이로 홈 화면. 오늘 방문 목록과 방문 조율 현황이 보인다', cap: '중개사무소에서 시연한 사이로 홈 화면', by: '사이로', shot: true },
+      pic: { src: 'img/sairo-home.webp', alt: '사이로 홈 화면. 오늘 방문 목록과 방문 조율 현황이 보인다', cap: '사이로 홈 화면', by: '사이로', shot: true },
       body: ['사이로 팀이 12월 7일부터 10일까지 중개사무소 6곳을 찾아 서비스를 시연하고 의견을 들었다.', '여러 사무소에서 비슷한 요구가 나왔다. 통화하면서 바로 적고 찾을 수 있어야 하고, 오래 쌓아 온 자료를 쉽게 옮길 수 있어야 한다는 것이다. 당일에 바로 집을 보러 가는 경우도 많았다.', '사이로는 이번에 들은 의견을 다음 개선에 반영할 계획이다.'],
       link: ['사이로 자세히 보기', '#/services/sairo'] },
     { id: 'sairo-open', kind: 'service', date: '2026.12.07', title: '사이로, 중개사무소 업무 도구 출시',
