@@ -98,14 +98,15 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
         })}
         </g>
         <g className="lm-st">
-          <circle cx="250" cy="202" r="15" />
-          <text x="250" y="244">공인중개사</text>
-          <text className="lm-r" x="528" y="52">손님</text>
-          <text className="lm-r" x="528" y="346">대학생</text>
-          <text className="lm-a" x="44" y="156">신입 중개사</text>
-          <circle className="lm-g" cx="52" cy="372" r="8" /><circle className="lm-g" cx="528" cy="372" r="8" />
-          <text className="lm-a" x="44" y="404">도면</text>
-          <text className="lm-r" x="536" y="404">설계사</text>
+          {/* 역마다 어느 노선의 역인지(st-노선) 적어, 노선을 가리키면 그 노선의 역만 남게 합니다 */}
+          <circle className="st-sairo st-naejip st-jungaesasu" cx="250" cy="202" r="15" />
+          <text className="st-sairo st-naejip st-jungaesasu" x="250" y="244">공인중개사</text>
+          <text className="lm-r st-sairo" x="528" y="52">손님</text>
+          <text className="lm-r st-naejip" x="528" y="346">대학생</text>
+          <text className="lm-a st-jungaesasu" x="44" y="156">신입 중개사</text>
+          <circle className="lm-g st-greendrawing" cx="52" cy="372" r="8" /><circle className="lm-g st-greendrawing" cx="528" cy="372" r="8" />
+          <text className="lm-a st-greendrawing" x="44" y="404">도면</text>
+          <text className="lm-r st-greendrawing" x="536" y="404">설계사</text>
         </g>
       </svg>
     </figure>
