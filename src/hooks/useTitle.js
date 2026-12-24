@@ -3,6 +3,6 @@ import { useEffect } from 'react';
 
 export default function useTitle(name) {
   useEffect(() => {
-    document.title = name === '사이로' ? '사이로 · 공간과 사람, 그 사이를 잇습니다' : name + ' · 사이로';
+    document.title = name === '사이로' ? '사이로 · 그 사이를 잇고, 더 나은 변화를 만듭니다' : name + ' · 사이로';
   }, [name]);
 }

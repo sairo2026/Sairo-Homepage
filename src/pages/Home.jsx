@@ -19,9 +19,9 @@ export default function Home() {
       <section className="hero3 solo">
         <div className="wrap hero-g">
           <div className="hero-tx">
-            <p className="eyebrow">부동산·공간 분야 소프트웨어 회사</p>
-            <h1 tabIndex={-1}>공간과 사람,<br />그 <span className="hl">사이</span>를 잇습니다.</h1>
-            <p>하나의 공간이 누군가의 집이 되기까지 많은 사람이 일합니다. 사이로는 그 사이에서 끊기는 일을 기술로 잇습니다.</p>
+            <p className="eyebrow">연결을 통해 문제를 해결하는 기술 기업</p>
+            <h1 tabIndex={-1}>그 <span className="hl">사이</span>를 잇고,<br />더 나은 변화를 만듭니다.</h1>
+            <p>사이로는 연결이 필요한 대상들을 발견하고, 그 사이의 불편함과 비효율을 기술로 해결합니다. 연결을 통해 더 편리한 업무와 일상, 더 나은 경험을 만들어 갑니다.</p>
             <div className="acts">
               <Btn a={['서비스 보기', '#/services']} kind="white" />
               <Link className="link link-w" to="/about">회사 소개</Link>
