@@ -1,0 +1,79 @@
+/* 잇는 그림: 사람과 공간이 역이고, 서비스가 그 사이를 잇는 노선입니다.
+   - LinkMap: 전체 그림. 공인중개사에서 손님(사이로), 대학생(내집마련), 신입 중개사(중개사수)로 세 노선이 뻗고,
+     도면과 완성될 공간을 잇는 노선(그린도면)이 따로 있습니다. 노선을 누르면 그 서비스로 갑니다.
+     tone="light"는 밝은 바탕용, plan은 아직 운영 전인 노선을 점선으로, draw는 처음 보일 때 선이 그려집니다.
+   - LinkLine: 노선 하나만 뗀 작은 그림. 양 끝이 몇 갈래인지는 아래 FAN에 적습니다(한쪽이 여럿이면 여러 갈래). */
+import { Link } from 'react-router-dom';
+import { SITE as S } from '../content.js';
+
+/* 전체 그림의 노선: 선 모양(d), 끝에서 갈라지는 선(ends), 이름 자리(at) */
+const LINES = [
+  { k: 'jungaesasu', d: 'M250 196H214C184 196 184 104 154 104H96', ends: [[96, 104, 52, 82], [96, 104, 52, 126]], at: [146, 62] },
+  { k: 'naejip', d: 'M250 208H330C364 208 364 282 398 282H468', ends: [[468, 282, 520, 250], [468, 282, 528, 282], [468, 282, 520, 314]], at: [424, 244] },
+  { k: 'sairo', d: 'M250 196H330C364 196 364 112 398 112H468', ends: [[468, 112, 520, 80], [468, 112, 528, 112], [468, 112, 520, 144]], at: [424, 72] },
+  { k: 'greendrawing', d: 'M52 372H528', ends: [], at: [290, 334] },
+];
+/* 작은 그림에서 양 끝의 갈래 수 [왼쪽, 오른쪽] */
+const FAN = { sairo: [1, 3], naejip: [3, 3], jungaesasu: [1, 2], greendrawing: [1, 1] };
+const YS = { 1: [28], 2: [14, 42], 3: [8, 28, 48] };
+
+function pairOf(k) {
+  return S.services[k].pair.split(/[와과] /); /* '공인중개사와 손님' → ['공인중개사', '손님'] */
+}
+
+export function LinkLine({ k }) {
+  const [l, r] = FAN[k];
+  const fan = (n, x0, x1) => n === 1 ? `M${x0} 28H${x1}` : YS[n].map((y) => `M${x0} 28L${x1} ${y}`).join('');
+  const dots = (n, x) => YS[n].map((y) => `M${x} ${y}h0`).join('');
+  return (
+    <svg className={'ll ll-' + k} viewBox="0 0 200 56" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeLinecap="round">
+        <path d="M44 28H156" strokeWidth="3" vectorEffect="non-scaling-stroke" />
+        <path d={fan(l, 44, 7) + fan(r, 156, 193)} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+        <path d={dots(l, 7) + dots(r, 193)} strokeWidth="9" vectorEffect="non-scaling-stroke" />
+      </g>
+    </svg>
+  );
+}
+
+/* 누구와 누구 사이인지: 양쪽 이름과 그 사이의 노선 */
+export function Between({ k, className = '' }) {
+  const [a, b] = pairOf(k);
+  return (
+    <span className={'pair-x ' + className} role="img" aria-label={S.services[k].pair + ' 사이'}>
+      <b>{a}</b><LinkLine k={k} /><b>{b}</b>
+    </span>
+  );
+}
+
+export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
+  return (
+    <figure className={'lmap is-' + tone + (plan ? ' is-plan' : '') + (draw ? ' is-draw' : '')}>
+      <svg viewBox="0 0 580 420" role="group" aria-label="사이로가 잇는 사이. 공인중개사와 손님을 사이로가, 공인중개사와 대학생을 내집마련이, 현직 중개사와 신입 중개사를 중개사수가, 도면과 완성될 공간을 그린도면이 잇는다">
+        {LINES.map(({ k, d, ends, at }) => {
+          const s = S.services[k];
+          return (
+            <Link to={'/services/' + k} className={'lm-l lm-' + k + (s.state === '운영 중' ? ' is-live' : '')} aria-label={s.name + ' ' + s.state + ', ' + s.pair + ' 사이'} key={k}>
+              <path className="lm-hit" d={d} />
+              <path className="lm-p lm-m" d={d} pathLength="1" />
+              {ends.map(([x1, y1, x2, y2]) => <path className="lm-p lm-f" key={x2 + '-' + y2} d={`M${x1} ${y1}L${x2} ${y2}`} pathLength="1" />)}
+              {ends.map(([, , x, y]) => <circle className="lm-e" key={x + '.' + y} cx={x} cy={y} r="6" />)}
+              <text className="lm-n" x={at[0]} y={at[1]}>{s.name}</text>
+              <text className="lm-s" x={at[0]} y={at[1] + 21}>{s.state}</text>
+            </Link>
+          );
+        })}
+        <g className="lm-st">
+          <circle cx="250" cy="202" r="15" />
+          <text x="250" y="244">공인중개사</text>
+          <text className="lm-r" x="528" y="52">손님</text>
+          <text className="lm-r" x="528" y="346">대학생</text>
+          <text className="lm-a" x="44" y="156">신입 중개사</text>
+          <circle className="lm-g" cx="52" cy="372" r="8" /><circle className="lm-g" cx="528" cy="372" r="8" />
+          <text className="lm-a" x="44" y="404">도면</text>
+          <text className="lm-r" x="536" y="404">완성될 공간</text>
+        </g>
+      </svg>
+    </figure>
+  );
+}

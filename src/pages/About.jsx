@@ -6,7 +6,7 @@ import { asset } from '../lib/paths.js';
 import { TextLink } from '../components/Go.jsx';
 import { Chevron } from '../components/Icons.jsx';
 import State from '../components/State.jsx';
-import RouteMap from '../components/RouteMap.jsx';
+import LinkMap, { Between } from '../components/LinkMap.jsx';
 import Facts from '../components/Facts.jsx';
 import Cta from '../components/Cta.jsx';
 import useTitle from '../hooks/useTitle.js';
@@ -51,13 +51,10 @@ export default function About() {
           <ul className="pairs">
             {S.order.map((k) => {
               const o = S.services[k];
-              const [a, b] = o.pair.split(/[와과] /); /* '공인중개사와 손님' → 양쪽 낱말 */
               return (
                 <li key={k}>
                   <Link className="pair" to={'/services/' + k}>
-                    <span className="pair-x" role="img" aria-label={o.pair}>
-                      <b>{a}</b><i /><b>{b}</b>
-                    </span>
+                    <Between k={k} />
                     <span className="pair-n">{o.name}<State s={o} /></span>
                     <p>{o.pairLine || o.line}</p>
                   </Link>
@@ -110,7 +107,7 @@ export default function About() {
           <p className="eyebrow">나아가는 길</p>
           <h2><span className="hl">이을 사이</span>를 하나씩<br />늘려 갑니다</h2>
           <p className="lead-p">공인중개에서 시작해 건설로 넓혔습니다. 사이로와 내집마련은 한 흐름으로 이어지고, 중개사수는 같은 공인중개 안에서 갈라집니다. 그린도면은 건설 쪽의 첫걸음입니다.</p>
-          <RouteMap />
+          <LinkMap tone="light" plan />
         </div>
       </section>
 

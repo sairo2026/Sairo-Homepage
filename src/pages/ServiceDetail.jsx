@@ -5,6 +5,7 @@ import { Btn, TextLink } from '../components/Go.jsx';
 import State from '../components/State.jsx';
 import View from '../components/View.jsx';
 import Lines from '../components/Lines.jsx';
+import { Between } from '../components/LinkMap.jsx';
 import useTitle from '../hooks/useTitle.js';
 
 /* 사이로를 만든 이유: 취소 전화 이야기와 사무소에서 들은 이야기(사이로 상세에만 나옵니다) */
@@ -45,6 +46,7 @@ export default function ServiceDetail({ slug }) {
       <section className="sub">
         <div className="wrap svc svc-top">
           <div>
+            <Between k={slug} className="is-bare is-top" />
             <p className="eyebrow">{s.kind}</p>
             <p className="name"><span>{s.name}</span><State s={s} /></p>
             <h1 tabIndex={-1}><Lines text={s.title} /></h1>

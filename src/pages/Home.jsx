@@ -1,11 +1,11 @@
-/* 첫 화면 ( / ): 회사 한 줄 소개와 사이로 화면, 노선도와 서비스 카드, 소식.
+/* 첫 화면 ( / ): 회사 한 줄 소개와 잇는 그림(LinkMap), 서비스 카드, 소식.
    숫자와 걸어온 길은 회사 소개(/about)에만 둡니다. */
 import { Link } from 'react-router-dom';
 import { SITE as S } from '../content.js';
 import { Btn, TextLink } from '../components/Go.jsx';
 import State from '../components/State.jsx';
 import View from '../components/View.jsx';
-import RouteMap from '../components/RouteMap.jsx';
+import LinkMap, { Between } from '../components/LinkMap.jsx';
 import Pic from '../components/Pic.jsx';
 import Cta from '../components/Cta.jsx';
 import useTitle from '../hooks/useTitle.js';
@@ -27,25 +27,25 @@ export default function Home() {
               <Link className="link link-w" to="/about">회사 소개</Link>
             </div>
           </div>
-          <View k="sairo" n={0} eager />
+          <LinkMap draw />
         </div>
       </section>
 
-      {/* 노선도와 서비스 카드 */}
+      {/* 서비스 카드: 누구와 누구 사이인지가 먼저 보입니다 */}
       <section className="after-idx flat">
         <div className="wrap">
           <div className="row-h">
             <h2>공인중개에서 건설까지,<br /><span className="hl">네 가지 서비스</span>를 만듭니다</h2>
             <TextLink a={['서비스 모두 보기', '#/services']} />
           </div>
-          <RouteMap />
           <div className="svc2">
             {S.order.map((k) => {
               const s = S.services[k];
               return (
                 <article className="card svc2-i" key={k}>
-                  <Link className="svc2-v" to={'/services/' + k} tabIndex={-1} aria-hidden="true"><View k={k} n={0} /></Link>
+                  <Link className="svc2-v" to={'/services/' + k} tabIndex={-1} aria-label={s.name + ' 화면 보기'}><View k={k} n={0} /></Link>
                   <div className="svc2-t">
+                    <Between k={k} className="is-bare" />
                     <p className="eyebrow">{s.kind}</p>
                     <p className="name"><Link to={'/services/' + k}>{s.name}</Link><State s={s} /></p>
                     <h3>{s.title.replace('<br>', ' ')}</h3>
