@@ -48,6 +48,7 @@ VS Code에서는 이 폴더(`sairo-homepage`)를 열면 됩니다. 처음 열 �
 | 색, 글자 크기, 간격, 배치 | `src/styles/site.css` |
 | 그림, 사진 | `public/img/`, `public/news/` (주소는 `src/content.js`에 적음) |
 | 로고, 글꼴 | `public/logo.png`, `public/logo-white.png`, `public/fonts/` |
+| 탭 아이콘(집 모양 심볼) | `public/favicon.png` |
 | 탭 제목의 기본값, 검색 설명 | `index.html`, `src/hooks/useTitle.js` |
 | 주소 규칙(`/about#path` 같은 구역 이름) | `src/lib/paths.js`, `src/App.jsx` |
 
