@@ -36,7 +36,7 @@ export default function Home() {
               return (
                 <li key={k}>
                   <Link to={'/services/' + k}>
-                    <span className="idx-k">{s.kind}</span>
+                    <span className="idx-k">{s.pair} 사이</span>
                     <span className="idx-n"><b>{s.name}</b><State s={s} /></span>
                     <span className="idx-l">{s.line}</span>
                   </Link>
@@ -50,6 +50,16 @@ export default function Home() {
       {/* 노선도와 서비스 카드 */}
       <section className="after-idx">
         <div className="wrap">
+          {/* 사이로 회사가 어떤 회사인지: 왼쪽 큰 문장, 오른쪽 설명 */}
+          <div className="who">
+            <p className="who-k">사이로 회사</p>
+            <h2>서로 필요한 둘을 찾아,<br />그 <span className="hl">사이</span>를 기술로 잇습니다</h2>
+            <div>
+              <p>사이로는 '사이'에서 온 이름입니다. 서로 필요한데 아직 잘 이어지지 않은 둘을 찾고, 그 사이의 불편을 기술로 줄입니다.</p>
+              <p>잇는 것으로 끝내지 않습니다. 이어진 양쪽이 모두 전보다 편해져야 합니다.</p>
+              <TextLink a={['회사 소개 보기', '#/about']} />
+            </div>
+          </div>
           <div className="row-h">
             <h2>공인중개에서 건설까지,<br /><span className="hl">네 가지 서비스</span>를 만듭니다</h2>
             <TextLink a={['서비스 모두 보기', '#/services']} />
