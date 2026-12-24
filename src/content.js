@@ -1,7 +1,7 @@
 /* 홈페이지 글. 피그마 '회사 홈페이지 기획' 페이지의 글과 같습니다. */
 export const SITE = {
   nav: [['about', '회사 소개'], ['services', '서비스'], ['people', '구성원'], ['news', '뉴스']],
-  mail: 'th2194@gmail.com', phone: '010-3267-2194', app: 'https://app.sairo.agency',
+  mail: 'sairowork26@gmail.com', phone: '010-3267-2194', app: 'https://app.sairo.agency',
   flow: [
     { scene: '만든다', slug: 'greendrawing', line: '도면 속 공간을 미리 봅니다', name: '그린도면', act: '도면에서 건물이 올라옵니다' },
     { scene: '배운다', slug: 'jungaesasu', line: '현장에서 중개를 익힙니다', name: '중개사수', act: '사수가 서류를 건넵니다' },
