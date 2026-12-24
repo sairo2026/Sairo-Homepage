@@ -1,0 +1,27 @@
+# 설치·빌드 결과
+node_modules
+dist
+dist-ssr
+
+# 배포 도구
+.vercel
+
+# 환경 변수
+.env
+.env.*
+!.env.example
+
+# 기록
+*.log
+npm-debug.log*
+
+# 편집기·운영체제 임시 파일
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db

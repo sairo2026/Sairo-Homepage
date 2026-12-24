@@ -1,0 +1,19 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+# 디자인팀 키트와 데모에서 가져온 파일은 원본 모양을 지킵니다
+[src/lib/comes-motion.js]
+indent_size = unset
+[src/styles/*.css]
+indent_size = unset
+trim_trailing_whitespace = false

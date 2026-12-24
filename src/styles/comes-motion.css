@@ -1,0 +1,160 @@
+/*!
+ * comes-motion.css v1.0 (2026-12-17) — 코메스 디자인팀 인터랙션 키트 (모양·전환)
+ * 의존성 없음. comes-motion.js와 함께 씁니다. 코드는 직접 썼고, 참고한 수치의 출처는 줄마다 적었습니다.
+ *   - emilkowalski/vaul (MIT, (c) 2023 Emil Kowalski): 스프링을 못 쓰는 브라우저용 대체 곡선 cubic-bezier(0.32,0.72,0,1) (vaul src/constants.ts)
+ *   - emilkowalski/sonner (MIT, (c) 2023 Emil Kowalski): 겹친 토스트가 뒤로 갈수록 5%씩 작아지는 방식 (sonner src/styles.css)
+ *
+ * 토큰: 아래 --cm-* 변수의 기본값은 사이로 디자인 시스템 tokens.json v1.0.0
+ * (03_디자인/사이로_디자인시스템/tokens/tokens.json)에서 읽은 값입니다. 원본을 고치지 않고 값만 옮겨 적었습니다.
+ * 다른 제품(커피맵 등)에서는 :root 또는 담는 요소에서 --cm-* 값을 그 제품 토큰으로 덮어씁니다.
+ */
+:where(:root) {
+  /* 색 — semantic.* */
+  --cm-bg: #FFFFFF;            /* bg.page */
+  --cm-bg-subtle: #F8F9FD;     /* bg.subtle */
+  --cm-bg-sunken: #F2F3F7;     /* bg.sunken */
+  --cm-dim: rgba(17,24,38,0.48); /* bg.dim */
+  --cm-surface: #FFFFFF;       /* surface.card */
+  --cm-inverse: #111826;       /* surface.inverse */
+  --cm-fg-strong: #111826;     /* fg.strong */
+  --cm-fg: #3D4959;            /* fg.default */
+  --cm-fg-muted: #5F6673;      /* fg.muted */
+  --cm-on-brand: #FFFFFF;      /* fg.on-brand */
+  --cm-border: #E4E6EB;        /* border.default */
+  --cm-brand: #3334A5;         /* brand.default */
+  --cm-brand-pressed: #2A2B8A; /* brand.pressed */
+  --cm-brand-subtle: #EDEDFB;  /* brand.subtle */
+  --cm-brand-muted: #C7C9F0;   /* brand.muted */
+  --cm-danger: #C0262D;        /* status.danger */
+  --cm-success: #0F7553;       /* status.success */
+  /* 모서리 — radius.* */
+  --cm-radius-sm: 8px; --cm-radius-md: 12px; --cm-radius-lg: 16px; --cm-radius-sheet: 24px; --cm-radius-full: 999px;
+  /* 그림자 — shadow.* */
+  --cm-shadow-md: 0 4px 12px 0 rgba(17,24,38,0.08);
+  --cm-shadow-lg: 0 12px 32px 0 rgba(17,24,38,0.14);
+  --cm-shadow-up: 0 -4px 16px 0 rgba(17,24,38,0.06);
+  /* 모션 — motion.* */
+  --cm-dur-fast: 120ms; --cm-dur-base: 200ms; --cm-dur-slow: 320ms;
+  --cm-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --cm-ease-enter: cubic-bezier(0, 0, 0, 1);
+  --cm-ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  /* 크기·상태 — size.*, state.* */
+  --cm-touch: 44px;
+  --cm-pressed-overlay: rgba(17,24,38,0.06);
+  --cm-disabled-opacity: 0.4;
+  /* 스프링 — JS(ComesMotion.exportSprings)가 linear()로 덮어씁니다. 아래는 linear()를 못 쓰는 브라우저용 대체값 */
+  --cm-spring-snappy: cubic-bezier(0.32, 0.72, 0, 1); --cm-spring-snappy-dur: 280ms;
+  --cm-spring-smooth: cubic-bezier(0.32, 0.72, 0, 1); --cm-spring-smooth-dur: 420ms;
+  --cm-spring-sheet:  cubic-bezier(0.32, 0.72, 0, 1); --cm-spring-sheet-dur: 460ms;
+  --cm-spring-bouncy: cubic-bezier(0.32, 0.72, 0, 1); --cm-spring-bouncy-dur: 480ms;
+  /* 눌림 */
+  --cm-press-scale: 0.97;
+}
+
+.cm-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── 눌림 피드백 ── 누를 때는 빠르게(80ms), 뗄 때는 스프링으로 */
+.cm-press {
+  position: relative; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
+  transition: transform var(--cm-spring-snappy-dur) var(--cm-spring-snappy);
+}
+.cm-press::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: var(--cm-pressed-overlay); opacity: 0; transition: opacity var(--cm-dur-base) var(--cm-ease-standard);
+}
+.cm-press.is-pressed, .cm-press:active:not(:disabled) { transform: scale(var(--cm-press-scale)); transition-duration: 80ms; transition-timing-function: var(--cm-ease-standard); }
+.cm-press.is-pressed::after, .cm-press:active:not(:disabled)::after { opacity: 1; transition-duration: 60ms; }
+.cm-press--on-brand::after { background: rgba(255,255,255,0.16); }
+.cm-press--row { --cm-press-scale: 1; }            /* 목록 줄: 줄어들지 않고 덮개만 */
+.cm-press--card { --cm-press-scale: 0.98; }        /* 큰 카드: 덜 줄어듦 */
+.cm-press:disabled, .cm-press[aria-disabled="true"] { opacity: var(--cm-disabled-opacity); pointer-events: none; }
+.cm-press:focus-visible, .cm-focusable:focus-visible { outline: 2px solid var(--cm-brand); outline-offset: 2px; }
+
+/* ── 바텀시트 ── 위치는 JS가 transform으로 직접 움직입니다 */
+.cm-sheet-root { position: absolute; inset: 0; z-index: 40; overflow: hidden; }
+.cm-sheet-root[hidden] { display: none; }
+.cm-sheet-backdrop { position: absolute; inset: 0; background: var(--cm-dim); opacity: 0; }
+.cm-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column;
+  background: var(--cm-surface); color: var(--cm-fg-strong);
+  border-radius: var(--cm-radius-sheet) var(--cm-radius-sheet) 0 0; box-shadow: var(--cm-shadow-up);
+  touch-action: none; will-change: transform; outline: none;
+}
+.cm-sheet::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 100vh; background: inherit; } /* 위로 넘겨 끌 때 아래가 비지 않게 */
+.cm-sheet-handle { flex: none; height: 24px; display: grid; place-items: center; cursor: grab; }
+.cm-sheet-handle::before { content: ""; width: 36px; height: 5px; border-radius: var(--cm-radius-full); background: var(--cm-border); }
+.cm-sheet.is-dragging .cm-sheet-handle { cursor: grabbing; }
+.cm-sheet-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px 34px; }
+
+/* ── 토스트 스택 ── --cm-depth: 0이 맨 앞 */
+.cm-toaster { position: absolute; left: 16px; right: 16px; bottom: calc(16px + var(--cm-toast-offset, 0px)); z-index: 60; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.cm-toast {
+  --cm-depth: 0; --cm-swipe: 0px;
+  position: absolute; left: 0; right: 0; bottom: 0; min-height: 48px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 12px; padding: 12px 8px 12px 16px;
+  background: var(--cm-inverse); color: #fff; border-radius: var(--cm-radius-md); box-shadow: var(--cm-shadow-lg);
+  font-size: 15px; line-height: 22px; letter-spacing: -0.2px; word-break: keep-all;
+  pointer-events: auto; touch-action: none; transform-origin: 50% 100%;
+  transform: translate3d(0, calc(var(--cm-depth) * -10px + var(--cm-swipe)), 0) scale(calc(1 - var(--cm-depth) * 0.05));
+  opacity: calc(1 - var(--cm-depth) * 0.12);
+  transition: transform var(--cm-spring-bouncy-dur) var(--cm-spring-bouncy), opacity var(--cm-dur-base) var(--cm-ease-standard);
+}
+.cm-toast-text { flex: 1; padding-right: 8px; }
+.cm-toast-action { flex: none; min-height: var(--cm-touch); margin: -10px 0; padding: 0 12px; border: 0; border-radius: var(--cm-radius-sm); background: transparent; color: var(--cm-brand-muted); font: inherit; font-weight: 600; }
+.cm-toast--danger { background: var(--cm-danger); }
+.cm-toast.is-entering { transform: translate3d(0, calc(100% + 24px), 0); opacity: 0; transition: none; }
+.cm-toast.is-leaving { transform: translate3d(0, calc(100% + 24px), 0); opacity: 0; transition: transform var(--cm-dur-base) var(--cm-ease-exit), opacity var(--cm-dur-base) var(--cm-ease-exit); }
+.cm-toast.is-hidden { opacity: 0; pointer-events: none; }
+.cm-toast.is-swiping { transition: none; }
+
+/* ── 화면 전환 ── */
+.cm-stack { position: relative; overflow: hidden; }
+.cm-screen { position: absolute; inset: 0; background: var(--cm-bg); will-change: transform; }
+.cm-screen[hidden] { display: none; }
+
+/* ── 당겨서 새로고침 ── */
+.cm-ptr-host { position: relative; overflow-y: auto; overscroll-behavior-y: contain; }
+.cm-ptr { position: absolute; top: 0; left: 0; right: 0; height: 56px; display: grid; place-items: center; pointer-events: none; opacity: 0; z-index: 1; }
+.cm-ptr-spinner { width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid var(--cm-border); border-top-color: var(--cm-fg-muted); box-sizing: border-box; }
+.cm-ptr.is-armed .cm-ptr-spinner { border-top-color: var(--cm-brand); }
+.cm-ptr.is-loading .cm-ptr-spinner { border-top-color: var(--cm-brand); animation: cm-spin 700ms linear infinite; }
+@keyframes cm-spin { to { transform: rotate(360deg); } }
+
+/* ── 탭 ── */
+.cm-tabs { position: relative; display: flex; border-bottom: 1px solid var(--cm-border); }
+.cm-tabs [role="tab"] {
+  flex: 1; min-height: var(--cm-touch); padding: 0 8px; border: 0; background: none; cursor: pointer;
+  font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.2px; color: var(--cm-fg-muted);
+  transition: color var(--cm-dur-base) var(--cm-ease-standard); -webkit-tap-highlight-color: transparent;
+}
+.cm-tabs [role="tab"][aria-selected="true"] { color: var(--cm-fg-strong); font-weight: 600; }
+.cm-tabs [role="tab"]:focus-visible { outline: 2px solid var(--cm-brand); outline-offset: -4px; border-radius: var(--cm-radius-sm); }
+.cm-tabs-indicator { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: var(--cm-fg-strong); border-radius: 2px 2px 0 0; pointer-events: none; }
+.cm-panel-in { animation: cm-panel-in var(--cm-dur-base) var(--cm-ease-enter) both; }
+.cm-panel-in-back { animation: cm-panel-in-back var(--cm-dur-base) var(--cm-ease-enter) both; }
+@keyframes cm-panel-in { from { opacity: 0; transform: translate3d(12px,0,0); } }
+@keyframes cm-panel-in-back { from { opacity: 0; transform: translate3d(-12px,0,0); } }
+
+/* ── 스켈레톤 ── 실제 내용과 같은 크기·자리로 놓습니다 */
+.cm-skeleton {
+  display: block; border-radius: var(--cm-radius-sm); color: transparent !important; user-select: none; pointer-events: none;
+  background: linear-gradient(90deg, var(--cm-bg-sunken) 0%, var(--cm-bg-sunken) 35%, var(--cm-bg-subtle) 50%, var(--cm-bg-sunken) 65%, var(--cm-bg-sunken) 100%) 0 0 / 300% 100%;
+  animation: cm-shimmer 1400ms linear infinite;
+}
+.cm-skeleton--text { height: 14px; margin: 4px 0; }
+.cm-skeleton--circle { border-radius: 50%; }
+@keyframes cm-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.cm-fade-in { animation: cm-fade-in var(--cm-dur-base) var(--cm-ease-enter) both; } /* 스켈레톤 → 실제 내용 */
+@keyframes cm-fade-in { from { opacity: 0; } }
+
+/* ── 모션 줄이기 ── 이동·확대·반짝임을 끄고 짧은 투명도 변화만 남깁니다. JS 쪽은 ComesMotion.reduced()가 같은 설정을 봅니다 */
+@media (prefers-reduced-motion: reduce) {
+  .cm-press, .cm-press.is-pressed, .cm-press:active:not(:disabled) { transform: none; transition: none; }
+  .cm-sheet, .cm-sheet-backdrop { transition: opacity var(--cm-dur-fast) linear; }
+  .cm-sheet-root:not(.is-open) .cm-sheet { opacity: 0; }
+  .cm-toast { transition: opacity var(--cm-dur-fast) linear; transform: translate3d(0, calc(var(--cm-depth) * -10px), 0); }
+  .cm-toast.is-entering, .cm-toast.is-leaving { transform: none; transition: opacity var(--cm-dur-fast) linear; }
+  .cm-panel-in, .cm-panel-in-back { animation: cm-fade-in var(--cm-dur-fast) linear both; }
+  .cm-skeleton { animation: none; background: var(--cm-bg-sunken); }
+  .cm-ptr.is-loading .cm-ptr-spinner { animation-duration: 1600ms; } /* 진행 중임은 알려야 하므로 느리게만 */
+}
