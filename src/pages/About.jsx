@@ -39,7 +39,7 @@ export default function About() {
             <h1 tabIndex={-1}>그 <span className="hl">사이</span>를<br />잇습니다</h1>
             <div>
               <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 서로 필요한데 아직 잘 이어지지 않은 둘을 찾고, 그 사이의 불편을 기술로 줄입니다.</p>
-              <p className="ab-lead">잇는 것으로 끝내지 않습니다. 이어진 양쪽이 모두 전보다 편해져야 합니다.</p>
+              <p className="ab-lead">잇는 것으로 끝내지 않습니다.<br />이어진 양쪽 모두가 전보다 편해지도록 만듭니다.</p>
             </div>
           </div>
         </div>
