@@ -1,4 +1,4 @@
-/* 회사 소개 ( /about ): 이름과 목적 → 지금 잇고 있는 사이 → 일하는 방식 → 지금까지 온 곳 → 나아가는 길 → 일하는 기준 → 기술 → 회사 정보.
+/* 회사 소개 ( /about ): 목표 → 사업 영역 → 일하는 방식 → 연혁 → 사업 계획 → 원칙과 기술 → 회사 정보.
    구역마다 id가 있어 /about#path 처럼 바로 갈 수 있습니다(이름표는 lib/paths.js). */
 import { Link } from 'react-router-dom';
 import { SITE as S } from '../content.js';
@@ -48,7 +48,7 @@ export default function About() {
       <section className="tight" id="a-pairs">
         <div className="wrap">
           <p className="eyebrow">사업 영역</p>
-          <h2>지금 잇고 있는 <span className="hl">사이</span></h2>
+          <h2>공인중개와 건설, <span className="hl">네 가지 서비스</span></h2>
           <ul className="pairs">
             {S.order.map((k) => {
               const o = S.services[k];
@@ -76,7 +76,7 @@ export default function About() {
             </figure>
             <div className="lead">
               <p className="eyebrow">일하는 방식</p>
-              <h2>사이는 <span className="hl">현장</span>에서 찾습니다</h2>
+              <h2><span className="hl">현장</span>에서 시작하는 개발</h2>
               <p>시작은 2026년 여름, 가까운 공인중개사 한 분의 취소 전화였습니다. 손님의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 그 사이를 잇는 일이 첫 서비스 사이로가 되었습니다.</p>
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function About() {
       <section id="a-history">
         <div className="wrap">
           <p className="eyebrow">연혁</p>
-          <h2><span className="hl">현장</span>에서 확인하며 왔습니다</h2>
+          <h2>2026년 9월부터 지금까지</h2>
           <Facts className="facts facts-l" />
           <div className="two ab-h">
             <figure className="ab-aw">
@@ -105,8 +105,8 @@ export default function About() {
 
       <section className="sub" id="a-path">
         <div className="wrap">
-          <p className="eyebrow">나아가는 길</p>
-          <h2><span className="hl">이을 사이</span>를 하나씩<br />늘려 갑니다</h2>
+          <p className="eyebrow">사업 계획</p>
+          <h2>서비스 확장 순서</h2>
           <p className="lead-p">공인중개에서 시작해 건설로 넓혔습니다. 사이로와 내집마련은 한 흐름으로 이어지고, 중개사수는 같은 공인중개 안에서 갈라집니다. 그린도면은 건설 쪽의 첫걸음입니다.</p>
           <LinkMap tone="light" plan />
         </div>
@@ -115,7 +115,7 @@ export default function About() {
       <section className="brand" id="a-rule">
         <div className="wrap two rule-g">
           <div>
-            <p className="eyebrow">일하는 기준</p>
+            <p className="eyebrow">원칙</p>
             <h2>기술의 실효성과 편리성을 지키고 있는가?</h2>
             <p>새 기능을 만들 때마다 이 질문을 먼저 합니다. 실제로 일이 줄어드는지, 처음 쓰는 분도 편한지 현장에서 확인합니다.</p>
           </div>
