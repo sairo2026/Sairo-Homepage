@@ -4,7 +4,7 @@ import { flushSync } from 'react-dom';
 import { OkIcon } from '../Icons.jsx';
 import { say } from '../../lib/live.js';
 
-const VISITS = [['10:30', '햇살빌라 302호', '월세 · 손님 1명'], ['11:20', '나무하우스 201호', '전세 · 손님 2명'], ['14:00', '언덕원룸 503호', '월세 · 손님 1명']];
+const VISITS = [['10:30', '햇살빌라 302호', '월세 · 고객 1명'], ['11:20', '나무하우스 201호', '전세 · 고객 2명'], ['14:00', '언덕원룸 503호', '월세 · 고객 1명']];
 const TIMES = ['15:00', '15:30', '16:00'];
 
 /* 방금 보이게 된 칸이 옆에서 들어오게 */
@@ -44,7 +44,7 @@ export default function DemoVisit() {
         </div>
         <div className="visit slot-done" hidden={!time} ref={done}>
           <time>{time}</time>
-          <p><b>푸른빌라 401호</b><span>월세 · 손님 1명</span></p>
+          <p><b>푸른빌라 401호</b><span>월세 · 고객 1명</span></p>
           <button type="button" className="link slot-undo" onClick={undo}>바꾸기</button>
         </div>
       </div>

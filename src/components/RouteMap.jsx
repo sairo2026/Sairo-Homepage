@@ -32,8 +32,8 @@ export default function RouteMap() {
         <circle className="rm-o" cx="60" cy="240" r="9" />
         <text x="212" y="152" className="rm-t">공인중개</text>
         <text x="212" y="292" className="rm-t rm-tb">건설</text>
-        <text x="750" y="152" className="rm-f">중개사무소와 손님을 잇는 한 흐름</text>
-        <Stop k="sairo" x={560} y={170} now sub="운영 중 · 중개사무소 업무 도구" />
+        <text x="750" y="152" className="rm-f">중개사무소와 고객을 잇는 한 흐름</text>
+        <Stop k="sairo" x={560} y={170} now sub="운영 중 · 공인중개사 업무 관리 SaaS" />
         <Stop k="naejip" x={940} y={170} sub="2027년 2월 공개 예정 · 대학생 집 구하기" />
         <Stop k="jungaesasu" x={560} y={46} sub="개발 중 · 신입 중개사 현장 교육" />
         <Stop k="greendrawing" x={560} y={310} sub="개발 중 · 조경 도면 3D 검토" />

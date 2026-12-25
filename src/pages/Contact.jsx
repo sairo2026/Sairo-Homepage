@@ -1,22 +1,31 @@
 /* 문의 ( /contact, /contact/adopt 등 ): 문의 종류를 고르면 메일 제목과 적을 항목을 미리 채웁니다. 메일 주소 복사 단추가 있습니다.
    보내는 곳과 항목은 content.js의 mail, phone, ask */
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { SITE as S } from '../content.js';
 import { OkIcon } from '../components/Icons.jsx';
 import { say } from '../lib/live.js';
+import { isService } from '../lib/paths.js';
 import useTitle from '../hooks/useTitle.js';
 
 const enc = encodeURIComponent;
+/* 문의 종류의 [이름, 안내, 항목]. 서비스 화면에서 왔으면 그 서비스에 맞춘 안내와 항목을 씁니다 */
+function askOf(k, svc) {
+  const a = S.ask[k], own = a && svc && S.askFor[svc] && S.askFor[svc][k];
+  return own ? [a[0], own[0], own[1]] : a;
+}
 /* 고른 종류에 맞춘 메일 주소 */
-function mailto(k) {
-  const a = S.ask[k];
-  return 'mailto:' + S.mail + (a ? '?subject=' + enc('[' + a[0] + '] ') + '&body=' + enc(a[2].map((x) => x + ': ').join('\r\n') + '\r\n') : '');
+function mailto(k, svc) {
+  const a = askOf(k, svc);
+  return 'mailto:' + S.mail + (a ? '?subject=' + enc('[' + a[0] + (svc ? ' · ' + S.services[svc].name : '') + '] ') + '&body=' + enc(a[2].map((x) => x + ': ').join('\r\n') + '\r\n') : '');
 }
 
 const COPY = '메일 주소 복사';
 
 export default function Contact({ ask }) {
   useTitle('문의');
+  const [query] = useSearchParams();
+  const svc = isService(query.get('service')) ? query.get('service') : '';
   const [picked, setPicked] = useState(ask || '');
   const [copy, setCopy] = useState({ text: COPY, ok: false });
   const copyBtn = useRef(null), timer = useRef(0);
@@ -51,22 +60,22 @@ export default function Contact({ ask }) {
       <div className="wrap two" data-contact>
         <div>
           <h1 tabIndex={-1}>함께 이을 곳을<br />찾습니다</h1>
-          <p className="lead-p">서비스 도입, 학교·기관 협력, 그 밖의 이야기를 기다립니다.</p>
+          <p className="lead-p">서비스 도입부터 사업 제휴, 기술 협력까지. 더 나은 변화를 함께 만들어 갈 여러분의 제안을 기다립니다.</p>
         </div>
         <div>
           <fieldset className="asks">
-            <legend>어떤 이야기인가요?</legend>
+            <legend>{svc ? S.services[svc].name + ', 어떤 이야기인가요?' : '어떤 이야기인가요?'}</legend>
             {Object.keys(S.ask).map((x) => (
               <label className="ask cm-press cm-press--row" key={x}>
                 <input type="radio" name="ask" value={x} checked={picked === x} onChange={() => setPicked(x)} />
-                <span><b>{S.ask[x][0]}</b><span>{S.ask[x][1]}</span></span>
+                <span><b>{S.ask[x][0]}</b><span>{askOf(x, svc)[1]}</span></span>
                 <OkIcon />
               </label>
             ))}
           </fieldset>
           <p className="hint">고르시면 메일에 적을 항목을 미리 채워 드립니다.</p>
           <div className="acts">
-            <a className="btn btn-main cm-press cm-press--on-brand send" href={mailto(picked)}>메일 보내기</a>
+            <a className="btn btn-main cm-press cm-press--on-brand send" href={mailto(picked, svc)}>메일 보내기</a>
             <button type="button" className={'btn btn-line cm-press copy' + (copy.ok ? ' is-ok' : '')} ref={copyBtn} onClick={onCopy}>{copy.text}</button>
           </div>
           <p className="hint">메일 앱이 열리지 않으면 주소를 복사해 보내 주세요.</p>

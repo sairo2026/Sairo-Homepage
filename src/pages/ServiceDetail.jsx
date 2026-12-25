@@ -21,7 +21,7 @@ function SairoWhy() {
           <div className="lead">
             <p className="eyebrow">만든 이유</p>
             <h2>취소 전화 한 통에서 시작했습니다</h2>
-            <p>2026년 여름, 저희는 가까운 공인중개사 한 분이 일하는 모습을 지켜봤습니다. 손님의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 매물과 손님, 계약 일정은 엑셀과 달력에 손으로 적고 계셨습니다.</p>
+            <p>2026년 여름, 저희는 가까운 공인중개사 한 분이 일하는 모습을 지켜봤습니다. 고객의 방문이 당일에 취소되자 여러 사람에게 한참 동안 다시 전화를 돌려야 했습니다. 매물과 고객, 계약 일정은 엑셀과 달력에 손으로 적고 계셨습니다.</p>
             <p>집을 보여 주는 일보다 약속을 맞추는 일이 더 길었습니다. 그 시간을 줄이는 일이 사이로의 첫걸음이었습니다.</p>
           </div>
         </div>
@@ -32,6 +32,26 @@ function SairoWhy() {
           ))}
         </div>
         <p className="heard-n">{S.steps[0][2]} 들은 이야기는 다음에 고칠 일의 순서가 됩니다.</p>
+      </div>
+    </section>
+  );
+}
+
+/* 그린도면: 2D→3D→2D 설계 흐름과, 해커톤에서 구현한 기능·개발 예정 기능 */
+function GreenFlow({ s }) {
+  return (
+    <section className="tint" id="s-flow">
+      <div className="wrap">
+        <p className="eyebrow">설계 흐름</p>
+        <h2>2D에서 3D로, 다시 2D로</h2>
+        <ol className="do3">
+          {s.steps.map((x, i) => <li className="card do" key={x[1]}><span className="num">0{i + 1} · {x[0]}</span><h3>{x[1]}</h3><p>{x[2]}</p></li>)}
+        </ol>
+        <div className="two gf-two">
+          {[['해커톤에서 구현한 기능', s.built], ['개발 예정 기능', s.plan]].map(([t, list]) => (
+            <div key={t}><h3>{t}</h3><ul className="gf-l">{list.map((x) => <li key={x}>{x}</li>)}</ul></div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -61,6 +81,7 @@ export default function ServiceDetail({ slug }) {
       </section>
 
       {slug === 'sairo' && <SairoWhy />}
+      {s.steps && <GreenFlow s={s} />}
 
       <section>
         <div className="wrap">

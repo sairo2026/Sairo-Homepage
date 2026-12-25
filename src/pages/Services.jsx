@@ -15,8 +15,8 @@ export default function Services() {
     <>
       <section className="sv-top">
         <div className="wrap">
-          <h1 tabIndex={-1}>사이로의 서비스</h1>
-          <p className="lead-p">공인중개와 건설, 두 분야에서 네 가지 서비스를 만듭니다.</p>
+          <h1 tabIndex={-1}>사이로가 만드는 서비스</h1>
+          <p className="lead-p">서로 다른 분야에서 발견한 문제, 하나의 문제 해결 철학. 더 나은 연결을 통해 새로운 가치를 만드는 서비스를 개발합니다.</p>
           <table className="sv-table">
             <caption className="cm-visually-hidden">서비스 한눈에 보기</caption>
             <thead>

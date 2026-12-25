@@ -8,11 +8,12 @@ import View from '../components/View.jsx';
 import LinkMap, { Between } from '../components/LinkMap.jsx';
 import Pic from '../components/Pic.jsx';
 import Cta from '../components/Cta.jsx';
+import { findNews } from '../lib/paths.js';
 import useTitle from '../hooks/useTitle.js';
 
 export default function Home() {
   useTitle('사이로');
-  const n0 = S.news[0];
+  const n0 = findNews(S.featured) || S.news[0];
   return (
     <>
       {/* 맨 위: 소개와 서비스 색인 */}
@@ -21,7 +22,7 @@ export default function Home() {
           <div className="hero-tx">
             <p className="eyebrow">연결을 통해 문제를 해결하는 기술 기업</p>
             <h1 tabIndex={-1}>그 <span className="hl">사이</span>를 잇고,<br />더 나은 변화를 만듭니다.</h1>
-            <p>사이로는 연결이 필요한 대상들을 발견하고, 그 사이의 불편함과 비효율을 기술로 해결합니다. 연결을 통해 더 편리한 업무와 일상, 더 나은 경험을 만들어 갑니다.</p>
+            <p>사이로는 필요한 연결이 이루어지지 않아 생기는 불편과 비효율을 발견하고, 이를 기술로 해결합니다. 연결된 모두가 더 편리하게 일하고 생활할 수 있도록 돕습니다.</p>
             <div className="acts">
               <Btn a={['서비스 보기', '#/services']} kind="white" />
               <Link className="link link-w" to="/about">회사 소개</Link>
@@ -35,7 +36,7 @@ export default function Home() {
       <section className="after-idx flat">
         <div className="wrap">
           <div className="row-h">
-            <h2>공인중개에서 건설까지,<br /><span className="hl">네 가지 서비스</span>를 만듭니다</h2>
+            <div><h2><span className="hl">더 나은 연결</span>을 만드는 서비스</h2><p className="lead-p">서로 다른 분야에서 발견한 문제를 새로운 서비스와 기술로 해결합니다.</p></div>
             <TextLink a={['서비스 모두 보기', '#/services']} />
           </div>
           <div className="svc2">
@@ -74,7 +75,7 @@ export default function Home() {
             </div>
             <div className="bd-list">
               <div className="row-h"><h3>최근 소식</h3><TextLink a={['모두 보기', '#/news']} /></div>
-              {S.news.slice(1).map((n) => (
+              {S.news.filter((n) => n !== n0).map((n) => (
                 <Link className="bd-row" to={'/news/' + n.id} key={n.id}>
                   <span className="n-kind">{S.kinds[n.kind]}</span><b>{n.title}</b><time>{n.date}</time>
                 </Link>

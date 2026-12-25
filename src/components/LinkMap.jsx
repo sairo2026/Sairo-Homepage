@@ -1,6 +1,6 @@
 /* 잇는 그림: 사람과 공간이 역이고, 서비스가 그 사이를 잇는 노선입니다.
-   - LinkMap: 전체 그림. 공인중개사에서 손님(사이로), 대학생(내집마련), 신입 중개사(중개사수)로 세 노선이 뻗고,
-     도면과 설계사를 잇는 노선(그린도면)이 따로 있습니다. 노선을 누르면 그 서비스로 갑니다.
+   - LinkMap: 전체 그림. 공인중개사에서 고객(사이로), 대학생(내집마련), 신입 중개사(중개사수)로 세 노선이 뻗고,
+     설계 정보와 실무자를 잇는 노선(그린도면)이 따로 있습니다. 노선을 누르면 그 서비스로 갑니다.
      tone="light"는 밝은 바탕용, plan은 아직 운영 전인 노선을 점선으로, draw는 처음 보일 때 선이 그려집니다.
    - LinkLine: 노선 하나만 뗀 작은 그림. 양 끝이 몇 갈래인지는 아래 FAN에 적습니다(한쪽이 여럿이면 여러 갈래). */
 import { useEffect, useRef, useState } from 'react';
@@ -26,7 +26,7 @@ function branch(x1, y1, x2, y2, r) {
 }
 
 function pairOf(k) {
-  return S.services[k].pair.split(/[와과] /); /* '공인중개사와 손님' → ['공인중개사', '손님'] */
+  return S.services[k].pair.split(/[와과] /); /* '공인중개사와 고객' → ['공인중개사', '고객'] */
 }
 
 const FY = { 1: [22], 2: [12, 32], 3: [7, 22, 37] };
@@ -81,7 +81,7 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
   }, [draw]);
   return (
     <figure ref={box} className={'lmap is-' + tone + (plan ? ' is-plan' : '') + (draw ? ' is-draw' : '') + (out ? ' is-out' : '')}>
-      <svg viewBox="0 0 580 420" role="group" aria-label="사이로가 잇는 사이. 공인중개사와 손님을 사이로가, 공인중개사와 대학생을 내집마련이, 현직 중개사와 신입 중개사를 중개사수가, 도면과 설계사를 그린도면이 잇는다">
+      <svg viewBox="0 0 580 420" role="group" aria-label="사이로가 잇는 사이. 공인중개사와 고객을 사이로가, 공인중개사와 대학생을 내집마련이, 현직 중개사와 신입 중개사를 중개사수가, 설계 정보와 실무자를 그린도면이 잇는다">
         <g className="lm-lines" key={turn}>
         {LINES.map(({ k, d, ends, at }) => {
           const s = S.services[k];
@@ -101,12 +101,12 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
           {/* 역마다 어느 노선의 역인지(st-노선) 적어, 노선을 가리키면 그 노선의 역만 남게 합니다 */}
           <circle className="st-sairo st-naejip st-jungaesasu" cx="250" cy="202" r="15" />
           <text className="st-sairo st-naejip st-jungaesasu" x="250" y="244">공인중개사</text>
-          <text className="lm-r st-sairo" x="528" y="52">손님</text>
+          <text className="lm-r st-sairo" x="528" y="52">고객</text>
           <text className="lm-r st-naejip" x="528" y="346">대학생</text>
           <text className="lm-a st-jungaesasu" x="44" y="156">신입 중개사</text>
           <circle className="lm-g st-greendrawing" cx="52" cy="372" r="8" /><circle className="lm-g st-greendrawing" cx="528" cy="372" r="8" />
-          <text className="lm-a st-greendrawing" x="44" y="404">도면</text>
-          <text className="lm-r st-greendrawing" x="536" y="404">설계사</text>
+          <text className="lm-a st-greendrawing" x="44" y="404">설계 정보</text>
+          <text className="lm-r st-greendrawing" x="536" y="404">실무자</text>
         </g>
       </svg>
     </figure>
