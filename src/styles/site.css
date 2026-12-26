@@ -438,3 +438,9 @@ h1,h2,h3{letter-spacing:-.024em}
 @media(max-width:900px){.s-logo{height:28px}.s-logo-sairo{height:21px}.svc-top .s-logo{height:32px}.svc-top .s-logo-sairo{height:24px}.caps,.caps.is-4{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}}
 /* 넓은 화면에서만 줄을 나눔 */
 @media(max-width:900px){.br-w{display:none}}
+/* 기업 철학의 네 가지 사이와 마무리 문장, 회사 개요 글 */
+.btws{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin:48px 0 56px;padding:0;list-style:none}.btws h3{margin-top:16px}
+.btw-g{display:block;overflow:visible}.btw-g path{fill:none;stroke:var(--cm-brand);stroke-width:2}.btw-g .is-a{stroke:var(--b3)}.btw-g circle{fill:var(--cm-brand)}
+.idea-end{margin-top:48px;font-size:22px;line-height:34px;font-weight:700;color:var(--cm-brand)}
+.info-t{margin-top:16px}
+@media(max-width:900px){.btws{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;margin:32px 0 36px}.idea-end{margin-top:32px;font-size:18px;line-height:30px}}

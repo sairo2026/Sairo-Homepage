@@ -23,7 +23,7 @@ export default function Home() {
           <div className="hero-tx">
             <p className="eyebrow">연결을 통해 문제를 해결하는 기술 기업</p>
             <h1 tabIndex={-1}>그 <span className="hl">사이</span>를 잇고,<br />더 나은 변화를 만듭니다.</h1>
-            <p>사이로는 필요한 연결이 이루어지지 않아 생기는 불편과 비효율을 발견하고, 이를 기술로 해결합니다. 연결된 모두가 더 편리하게 일하고 생활할 수 있도록 돕습니다.</p>
+            <p>사이로는 연결이 필요한 대상 사이의 불편과 비효율을 발견하고, 이를 기술로 해결합니다. 연결된 모두가 더 편리하게 일하고 생활할 수 있도록 돕습니다.</p>
             <div className="acts">
               <Btn a={['서비스 보기', '#/services']} kind="white" />
               <Link className="link link-w" to="/about">회사 소개</Link>

@@ -80,6 +80,7 @@ export default function About() {
         <div className="wrap">
           <p className="eyebrow">핵심 역량</p>
           <h2>문제 발견부터 제품 운영까지,<br />하나로 연결되는 전문 역량</h2>
+          <p className="lead-p">사업 기획, 제품 설계, 기술 개발, 검증과 운영을 연결해 실제로 쓰이는 제품과 서비스를 만듭니다.</p>
           <ul className="caps">
             {S.skills.map((x) => <li key={x[0]}><h3>{x[0]}</h3><p>{x[1]}</p></li>)}
           </ul>
@@ -93,7 +94,7 @@ export default function About() {
           <div className="two ab-h">
             <figure className="ab-aw">
               <span className="pic"><img src={asset(a.src)} alt={a.alt} width="1280" height="720" loading="lazy" /></span>
-              <figcaption>{a.cap}</figcaption>
+              <figcaption>2026년 12월 11일 해커톤 시상식</figcaption>
             </figure>
             <History />
           </div>
@@ -113,7 +114,11 @@ export default function About() {
 
       <section className="sub" id="a-info">
         <div className="wrap two">
-          <div><h2>회사 개요</h2><p className="info-l"><TextLink a={['만드는 서비스 보기', '#/services']} /><TextLink a={['구성원 보기', '#/people']} /></p></div>
+          <div>
+            <p className="eyebrow">회사 개요</p>
+            <h2>연결이 필요한 곳에서 새로운 가치를 만드는 기술 기업입니다</h2>
+            {S.about.map((x) => <p className="info-t" key={x}>{x}</p>)}
+            <p className="info-l"><TextLink a={['만드는 서비스 보기', '#/services']} /><TextLink a={['구성원 보기', '#/people']} /></p></div>
           <dl className="info">
             {S.info.map((r) => <div key={r[0]}><dt>{r[0]}</dt><dd>{r[1]}</dd></div>)}
           </dl>

@@ -1,5 +1,5 @@
 /* 잇는 그림: 사람과 공간이 역이고, 서비스가 그 사이를 잇는 노선입니다.
-   - LinkMap: 전체 그림. 중개사무소에서 고객(사이로), 대학생(내집마련), 신입 중개사(중개사수)로 세 노선이 뻗고,
+   - LinkMap: 전체 그림. 중개사무소에서 고객(사이로), 대학생(내집마련), 신입 공인중개사(중개사수)로 세 노선이 뻗고,
      도면과 현장을 잇는 노선(그린도면)이 따로 있습니다. 노선을 누르면 그 서비스로 갑니다.
      tone="light"는 밝은 바탕용, plan은 아직 운영 전인 노선을 점선으로, draw는 처음 보일 때 선이 그려집니다.
    - LinkLine: 노선 하나만 뗀 작은 그림. 양 끝이 몇 갈래인지는 아래 FAN에 적습니다(한쪽이 여럿이면 여러 갈래). */
@@ -103,7 +103,7 @@ export default function LinkMap({ tone = 'dark', plan = false, draw = false }) {
           <text className="st-sairo st-naejip st-jungaesasu" x="250" y="244">중개사무소</text>
           <text className="lm-r st-sairo" x="528" y="52">고객</text>
           <text className="lm-r st-naejip" x="528" y="346">대학생</text>
-          <text className="lm-a st-jungaesasu" x="44" y="156">신입 중개사</text>
+          <text className="lm-a st-jungaesasu" x="20" y="156">신입 공인중개사</text>
           <circle className="lm-g st-greendrawing" cx="52" cy="372" r="8" /><circle className="lm-g st-greendrawing" cx="528" cy="372" r="8" />
           <text className="lm-a st-greendrawing" x="44" y="404">도면</text>
           <text className="lm-r st-greendrawing" x="536" y="404">현장</text>
