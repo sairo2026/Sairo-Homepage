@@ -67,7 +67,7 @@ export default function About() {
       <section className="tint" id="a-way">
         <div className="wrap">
           <p className="eyebrow">일하는 방식</p>
-          <h2>문제를 발견하고, 연결을 만들고,<br />변화를 확인합니다</h2>
+          <h2>문제를 발견하고, 해결책을 만들고,<br />현장에서 검증합니다</h2>
           <div className="do3">
             {S.ways.map((h, i) => (
               <article className="card do" key={h[0]}><span className="num">0{i + 1}</span><h3>{h[0]}</h3><p>{h[1]}</p></article>

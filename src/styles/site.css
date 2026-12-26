@@ -421,6 +421,6 @@ h1,h2,h3{letter-spacing:-.024em}
 /* 회사 소개 브랜드 철학, 그린도면 설계 흐름 (2026-12-25) */
 .idea .do3{padding:0}.idea-i{padding:28px;border-radius:20px;background:var(--gr-soft)}.idea-i h3{margin:20px 0 4px}
 .idea-g{display:block;width:100%;height:auto;color:var(--cm-brand)}.idea-g circle{fill:currentColor}.idea-g path{fill:none;stroke:currentColor;stroke-width:2.5}
-.idea-g.is-0 circle{fill:var(--b3)}.idea-g.is-1 path{stroke:var(--b3);stroke-dasharray:5 6}.idea-g.is-1 circle:not(.idea-c){fill:var(--b3)}
+.idea-g.is-0 circle{fill:var(--b3)}.idea-g.is-1 path{stroke:var(--b3)}.idea-g.is-1 circle:not(.idea-c){fill:var(--b3)}
 .gf-two{margin-top:56px}.gf-l{margin:12px 0 0;padding:0 0 0 20px}.gf-l li{padding:4px 0}
 @media(max-width:900px){.idea-i{padding:20px}.gf-two{margin-top:32px}}
