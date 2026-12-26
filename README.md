@@ -87,6 +87,7 @@ sairo-homepage/
 ├── public/                 그대로 배포되는 파일
 │   ├── fonts/              Pretendard 4굵기
 │   ├── img/  news/         사진과 화면 그림
+│   ├── logos/              서비스 로고(그린도면 · 내집마련 · 중개사수)
 │   ├── logo.png  logo-white.png
 │   └── _redirects          Netlify 같은 곳에서 새로고침해도 열리게 하는 규칙
 └── src/

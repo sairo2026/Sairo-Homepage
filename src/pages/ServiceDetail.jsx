@@ -2,6 +2,7 @@
    화면(shots)이 기능 수만큼 있으면 기능마다 화면을 옆에 놓고, 모자라면 글만 세 칸으로 놓습니다. */
 import { SITE as S } from '../content.js';
 import { Btn, TextLink } from '../components/Go.jsx';
+import Logo from '../components/Logo.jsx';
 import State from '../components/State.jsx';
 import View from '../components/View.jsx';
 import Lines from '../components/Lines.jsx';
@@ -66,9 +67,9 @@ export default function ServiceDetail({ slug }) {
       <section className="sub">
         <div className="wrap svc svc-top">
           <div>
+            <p className="name"><Logo k={slug} /><State s={s} /></p>
             <Between k={slug} className="is-bare is-top" />
             <p className="eyebrow">{s.kind}</p>
-            <p className="name"><span>{s.name}</span><State s={s} /></p>
             <h1 tabIndex={-1}><Lines text={s.title} /></h1>
             <p>{s.body}</p>
             <div className="acts">
@@ -113,8 +114,8 @@ export default function ServiceDetail({ slug }) {
               const o = S.services[x];
               return (
                 <div className="next" key={x}>
+                  <h3><Logo k={x} /></h3>
                   <p className="eyebrow">{o.kind}</p>
-                  <h3>{o.name}</h3>
                   <p>{o.line}</p>
                   <TextLink a={['자세히 보기', '#/services/' + x]} />
                 </div>

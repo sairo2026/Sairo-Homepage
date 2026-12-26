@@ -3,6 +3,7 @@
 import { Link } from 'react-router-dom';
 import { SITE as S } from '../content.js';
 import { Btn, TextLink } from '../components/Go.jsx';
+import Logo from '../components/Logo.jsx';
 import State from '../components/State.jsx';
 import View from '../components/View.jsx';
 import LinkMap, { Between } from '../components/LinkMap.jsx';
@@ -46,9 +47,9 @@ export default function Home() {
                 <article className="card svc2-i" key={k}>
                   <Link className="svc2-v" to={'/services/' + k} tabIndex={-1} aria-label={s.name + ' 화면 보기'}><View k={k} n={0} /></Link>
                   <div className="svc2-t">
+                    <p className="name"><Link to={'/services/' + k}><Logo k={k} /></Link><State s={s} /></p>
                     <Between k={k} className="is-bare" />
                     <p className="eyebrow">{s.kind}</p>
-                    <p className="name"><Link to={'/services/' + k}>{s.name}</Link><State s={s} /></p>
                     <h3>{s.title.replace('<br>', ' ')}</h3>
                     <p>{s.line}</p>
                     <p className="aud"><b>대상</b>{s.aud}</p>

@@ -1,4 +1,4 @@
-/* 회사 소개 ( /about ): 정체성 → 미션과 비전 → 브랜드 철학 → 핵심 가치 → 일하는 방식 → 연혁 → 회사 정보.
+/* 회사 소개 ( /about ): 정체성 → 미션과 비전 → 브랜드 철학 → 핵심 가치 → 일하는 방식 → 핵심 역량 → 연혁 → 협력 분야 → 회사 정보.
    회사 이야기만 둡니다. 서비스마다 다른 배경과 검증 과정은 서비스 상세에 있습니다(2026-12-25).
    구역마다 id가 있어 /about#path 처럼 바로 갈 수 있습니다(이름표는 lib/paths.js). */
 import { Link } from 'react-router-dom';
@@ -37,8 +37,8 @@ export default function About() {
           <div className="ab-hero">
             <h1 tabIndex={-1}>그 <span className="hl">사이</span>를<br />잇습니다</h1>
             <div>
-              <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 연결이 필요한 대상들을 발견하고, 그 사이의 불편함과 비효율을 기술로 해결합니다.</p>
-              <p className="ab-lead">잇는 것으로 끝내지 않습니다.<br />이어진 모두가 전보다 편해지도록 만듭니다.</p>
+              <p className="ab-lead">사이로는 '사이'에서 온 이름입니다. 서로 연결되어야 할 대상 사이에는 아직 해결되지 않은 불편과 비효율이 있습니다.</p>
+              <p className="ab-lead">사이로는 그 사이의 문제를 발견하고, 기술로 필요한 연결을 만들기 위해 시작했습니다.</p>
             </div>
           </div>
           <div className="mv" id="a-mission">
@@ -76,10 +76,20 @@ export default function About() {
         </div>
       </section>
 
-      <section id="a-history">
+      <section id="a-skill">
+        <div className="wrap">
+          <p className="eyebrow">핵심 역량</p>
+          <h2>문제 발견부터 제품 운영까지,<br />하나로 연결되는 전문 역량</h2>
+          <ul className="caps">
+            {S.skills.map((x) => <li key={x[0]}><h3>{x[0]}</h3><p>{x[1]}</p></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="tint" id="a-history">
         <div className="wrap">
           <p className="eyebrow">연혁</p>
-          <h2>사이로가 걸어온 길</h2>
+          <h2>현장 검증에서 제품 출시와<br />기술 성과까지</h2>
           <div className="two ab-h">
             <figure className="ab-aw">
               <span className="pic"><img src={asset(a.src)} alt={a.alt} width="1280" height="720" loading="lazy" /></span>
@@ -87,6 +97,17 @@ export default function About() {
             </figure>
             <History />
           </div>
+        </div>
+      </section>
+
+      <section id="a-partner">
+        <div className="wrap">
+          <p className="eyebrow">협력 분야</p>
+          <h2>함께 문제를 찾고,<br />새로운 사업으로 만듭니다</h2>
+          <p className="lead-p">기업, 대학, 연구기관의 경험과 사이로의 기술을 연결합니다.</p>
+          <ul className="caps is-4">
+            {S.partners.map((x) => <li key={x[0]}><h3>{x[0]}</h3>{x[1].map((y) => <p key={y}>{y}</p>)}</li>)}
+          </ul>
         </div>
       </section>
 

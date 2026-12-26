@@ -60,7 +60,7 @@ export default function Contact({ ask }) {
       <div className="wrap two" data-contact>
         <div>
           <h1 tabIndex={-1}>함께 이을 곳을<br />찾습니다</h1>
-          <p className="lead-p">서비스 도입부터 사업 제휴, 기술 협력까지. 더 나은 변화를 함께 만들어 갈 여러분의 제안을 기다립니다.</p>
+          <p className="lead-p">서비스 도입부터 사업 제휴와 기술 협력까지, 여러분의 제안을 기다립니다.</p>
         </div>
         <div>
           <fieldset className="asks">

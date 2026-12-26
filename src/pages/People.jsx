@@ -13,8 +13,8 @@ export default function People() {
       <section className="pp-top">
         <div className="wrap">
           <p className="eyebrow">구성원</p>
-          <h1 tabIndex={-1}>서로 다른 전문성,<br />하나의 목표</h1>
-          <p className="lead-p">각자의 전문성을 바탕으로 함께 문제를 발견하고, 더 나은 해결책을 만들어 갑니다.</p>
+          <h1 tabIndex={-1}>서로 다른 전문성,<br />하나의 방향</h1>
+          <p className="lead-p">공동의 목표 아래 함께 결정하고, 사업마다 필요한 역량에 따라 역할을 나눕니다.</p>
           <div className="tri">
             {/* 세 사람을 잇는 선. 이름 칸이 선 끝을 덮습니다 */}
             <svg viewBox="0 0 600 440" aria-hidden="true" preserveAspectRatio="none">
