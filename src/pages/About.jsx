@@ -1,4 +1,4 @@
-/* 회사 소개 ( /about ): 정체성 → 미션과 비전 → 브랜드 철학 → 핵심 가치 → 일하는 방식 → 핵심 역량 → 연혁 → 협력 분야 → 회사 정보.
+/* 회사 소개 ( /about ): 정체성 → 미션과 비전 → 기업 철학 → 핵심 가치 → 사업 발굴 및 제품화 → 핵심 역량 → 연혁 → 협력 분야 → 회사 개요.
    회사 이야기만 둡니다. 서비스마다 다른 배경과 검증 과정은 서비스 상세에 있습니다(2026-12-25).
    구역마다 id가 있어 /about#path 처럼 바로 갈 수 있습니다(이름표는 lib/paths.js). */
 import { Link } from 'react-router-dom';
@@ -66,7 +66,7 @@ export default function About() {
 
       <section className="tint" id="a-way">
         <div className="wrap">
-          <p className="eyebrow">일하는 방식</p>
+          <p className="eyebrow">사업 발굴 및 제품화</p>
           <h2>문제를 발견하고, 해결책을 만들고,<br />현장에서 검증합니다</h2>
           <div className="do3">
             {S.ways.map((h, i) => (
@@ -113,7 +113,7 @@ export default function About() {
 
       <section className="sub" id="a-info">
         <div className="wrap two">
-          <div><h2>회사 정보</h2><p className="info-l"><TextLink a={['만드는 서비스 보기', '#/services']} /><TextLink a={['구성원 보기', '#/people']} /></p></div>
+          <div><h2>회사 개요</h2><p className="info-l"><TextLink a={['만드는 서비스 보기', '#/services']} /><TextLink a={['구성원 보기', '#/people']} /></p></div>
           <dl className="info">
             {S.info.map((r) => <div key={r[0]}><dt>{r[0]}</dt><dd>{r[1]}</dd></div>)}
           </dl>

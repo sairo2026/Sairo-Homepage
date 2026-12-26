@@ -1,4 +1,4 @@
-/* 회사 소개의 브랜드 철학: 흩어진 대상을 발견하고, 기술로 잇고, 문제를 해결하는 세 장면(발견 → 연결 → 해결).
+/* 회사 소개의 기업 철학: 흩어진 대상을 발견하고, 기술로 잇고, 문제를 해결하는 세 장면(발견 → 연결 → 해결).
    잇는 대상은 둘로 한정하지 않습니다. 글은 content.js의 idea */
 import { SITE as S } from '../content.js';
 
@@ -19,7 +19,7 @@ export default function Idea() {
   return (
     <section id="a-idea" className="idea">
       <div className="wrap">
-        <p className="eyebrow">브랜드 철학</p>
+        <p className="eyebrow">기업 철학</p>
         <h2>연결의 대상은 달라져도, 연결을 통해 <br className="br-w" />더 나은 변화를 만든다는 철학은 변하지 않습니다</h2>
         <p className="lead-p">연결이 필요한 대상은 둘일 수도, 여럿일 수도 있습니다. 사이로는 그 사이에 존재하는 불편함과 비효율을 발견하고, 기술을 통해 이를 해결합니다.</p>
         <ol className="do3">
